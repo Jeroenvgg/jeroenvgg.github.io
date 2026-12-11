@@ -6,18 +6,61 @@
   <meta name="theme-color" content="#07080b" />
   <link rel="stylesheet" href="/site.css" />
   <title>Pokémon Europe — Jeroen Van Gelder</title>
+  <meta name="description" content="Pokémon Europe is a shop with accounts, mail, discounts, price tracking, and 2dehands ads, built for one collection and ready to be built for someone else." />
   <style>
     body { margin: 0; background: #07080b; color: #f3f5f7; font-family: Bahnschrift, "Segoe UI", sans-serif; }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 8px max(22px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); }
-    a.out { color: #facc15; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-    h1 { margin: 16px 0 8px; font-size: clamp(30px, 9vw, 36px); }
-    .one { margin: 0 0 18px; color: #8b939c; font-size: 18px; line-height: 1.4; }
-    ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    li { background: #141414; border: 1px solid rgba(255, 255, 255, 0.1); padding: 14px; }
-    li span { display: block; color: #facc15; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
-    li strong { display: block; margin-top: 6px; font-size: 18px; }
-    a.out { margin-top: 16px; letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px; }
-    @media (max-width: 640px) { ol { grid-template-columns: 1fr; } }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 8px max(22px, env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); }
+    h1 { margin: 16px 0 8px; font-size: clamp(30px, 9vw, 40px); }
+    .one { max-width: 40em; margin: 0; color: #8b939c; font-size: 18px; line-height: 1.45; }
+    .k {
+      color: #facc15;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .piece {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .piece h2 { margin: 8px 0 10px; font-size: 26px; letter-spacing: 0.02em; }
+    .piece p { max-width: 42em; margin: 0; color: #8b939c; font-size: 16px; line-height: 1.5; }
+    .pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 230px;
+      gap: 16px;
+      align-items: start;
+      margin-top: 16px;
+    }
+    figure { margin: 16px 0 0; }
+    .pair figure { margin: 0; }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    figcaption { margin-top: 8px; color: #8b939c; font-size: 14px; line-height: 1.4; }
+    a.out, a.shot { color: #4a9ccf; text-decoration: none; }
+    a.out {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+    a.shot { display: block; }
+    a.shot:focus-visible, a.out:focus-visible { outline: 2px solid #4a9ccf; outline-offset: 3px; }
+    .build { margin-top: 28px; padding: 18px 18px 20px; background: #101114; border-top: 2px solid #4a9ccf; }
+    .build .k { color: #4a9ccf; }
+    .build h2 { margin: 8px 0 10px; font-size: 26px; letter-spacing: 0.02em; }
+    .build p { max-width: 42em; margin: 0; color: #8b939c; font-size: 16px; line-height: 1.5; }
+    @media (max-width: 700px) {
+      .pair { grid-template-columns: 1fr; }
+      .pair .phone { width: min(100%, 280px); }
+    }
   </style>
 </head>
 <body>
@@ -34,14 +77,82 @@
   </nav>
   <div class="wrap">
     <h1>Pokémon Europe</h1>
-    <p class="one">A private sale of one collection. You pay from a balance, and you see the exact card.</p>
-    <ol>
-      <li><span>1</span><strong>Make an account</strong></li>
-      <li><span>2</span><strong>Transfer money to the balance</strong></li>
-      <li><span>3</span><strong>Buy the card from its photos</strong></li>
-      <li><span>4</span><strong>One delivery, €5</strong></li>
-    </ol>
-    <a class="out" href="https://pokemoneurope.com">pokemoneurope.com</a>
+    <p class="one">The shop for my own collection. Accounts, mail, discounts, prices, and the ads are built into the website, for the way I sell. I can build the same for someone else.</p>
+
+    <article class="piece">
+      <div class="k">Layout</div>
+      <h2>On a phone and on a desktop</h2>
+      <p>The same cards page on both. Search, filters, photos, and the cart stay within reach. On a phone the controls are sized for a thumb.</p>
+      <div class="pair">
+        <figure>
+          <a class="shot" href="shop-desktop.png">
+            <img src="shop-desktop.png" width="1280" height="860" alt="Pokémon Europe on a desktop. Filters sit on the left, and a grid of photographed cards shows lowered prices in yellow." />
+          </a>
+          <figcaption>Desktop. Filters on the left, photographed cards in a grid, lowered prices in yellow.</figcaption>
+        </figure>
+        <figure class="phone">
+          <a class="shot" href="shop-mobile.png">
+            <img src="shop-mobile.png" width="780" height="1688" alt="The same Pokémon Europe cards page on a phone, with search, filter chips, and two cards across." />
+          </a>
+          <figcaption>Phone. The same page, with the search, the filters, and the cards sized for a thumb.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="piece">
+      <div class="k">Accounts</div>
+      <h2>A full shop, front and back</h2>
+      <p>Someone makes an account with an email address and a password. The balance, the saved cards, and the orders stay on that account. Behind the shop, a payment is matched to that person, a delivery is marked shipped, and money can be paid back to the account it came from.</p>
+      <figure>
+        <a class="shot" href="account.png">
+          <img src="account.png" width="1280" height="860" alt="Create your account on Pokémon Europe. The form asks for an email address and a password, then a yellow Create account button." />
+        </a>
+        <figcaption>Sign up. An email address is enough to open the account.</figcaption>
+      </figure>
+    </article>
+
+    <article class="piece">
+      <div class="k">Mail</div>
+      <h2>The site sends the mail</h2>
+      <p>The mail goes out from the shop. A new account gets a confirmation. When money arrives on the balance, and when it is paid back, that person gets a mail. A delivery gets a mail when it ships. A saved card gets a mail when the price changes.</p>
+    </article>
+
+    <article class="piece">
+      <div class="k">Discounts</div>
+      <h2>A discount on the shop, or on one card</h2>
+      <p>A percent can cover every card and every pack until midnight, or sit on one card until it is cleared. The stored price stays. The buyer sees the lower price, and the earlier price stays beside it.</p>
+      <figure>
+        <a class="shot" href="card.png">
+          <img src="card.png" width="1280" height="1000" alt="The Gyarados ex page. A photo of the slab is on the left. The price is lowered from €5,503.99 to €3,600, and a line says saving the card sends an email when the price changes." />
+        </a>
+        <figcaption>Gyarados ex, lowered from €5,503.99 to €3,600. Saving the card sends a mail when the price changes.</figcaption>
+      </figure>
+    </article>
+
+    <article class="piece">
+      <div class="k">Prices</div>
+      <h2>Prices looked up, and kept</h2>
+      <p>A card looks up today’s price on Cardmarket and on PriceCharting, and that price fills in. The earlier prices stay on the card. The people who saved it are told when it moves.</p>
+    </article>
+
+    <article class="piece">
+      <div class="k">Listing</div>
+      <h2>Cards go in from the photos</h2>
+      <p>The front and the back go in together. A batch can be named so each front photo is its own card, with the back beside it. The photo is read, the card is filled in, and today’s price comes with it. A photo that cannot be read waits to be filled in by hand.</p>
+    </article>
+
+    <article class="piece">
+      <div class="k">2dehands</div>
+      <h2>Ads placed from the shop</h2>
+      <p>Cards that are not on 2dehands yet can be posted from the shop, and the ads already up can be updated to today’s selling price, including the discount. The photos, the description, the condition, and the shipping are filled in on the ad.</p>
+    </article>
+
+    <article class="build">
+      <div class="k">For someone else</div>
+      <h2>Made for this, and ready to be made again</h2>
+      <p>Every part of this was built into the website, for how I sell these cards. The same pieces can be built for someone else’s shop.</p>
+      <a class="out" href="https://pokemoneurope.com">pokemoneurope.com</a>
+    </article>
   </div>
 </body>
 </html>
