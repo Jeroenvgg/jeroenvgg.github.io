@@ -30,7 +30,7 @@
       padding: 0 max(22px, env(safe-area-inset-right)) max(64px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
     }
     .hero {
-      padding: 72px 0 36px;
+      padding: 56px 0 20px;
     }
     h1 {
       margin: 0;
@@ -46,34 +46,75 @@
       font-size: 18px;
       line-height: 1.45;
     }
-    .work {
-      display: grid;
-      gap: 16px;
-    }
-    a.feature, a.plain, a.preview {
-      color: inherit;
-      text-decoration: none;
-      background: var(--panel);
-      border-top: 2px solid var(--blue);
-    }
-    a.plain, a.preview { display: block; }
-    a.feature, article.feature {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-    }
-    article.feature {
-      background: var(--panel);
-      border-top: 2px solid var(--blue);
+    .slider {
       scroll-margin-top: 168px;
     }
-    a.feature:hover, a.plain:hover, a.preview:hover { border-top-color: #8ec6e6; }
+    .viewport {
+      overflow: hidden;
+      background: var(--panel);
+      border-top: 2px solid var(--blue);
+      touch-action: pan-y;
+    }
+    .viewport:has(a.card:hover) { border-top-color: #8ec6e6; }
+    .track {
+      display: flex;
+      width: 100%;
+      transition: transform 0.55s ease;
+    }
+    .slide {
+      flex: 0 0 100%;
+      min-width: 0;
+    }
+    .card {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      min-height: 440px;
+      background: var(--panel);
+      color: inherit;
+      text-decoration: none;
+    }
+    a.card:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: -2px;
+    }
+    .visual {
+      position: relative;
+      min-height: 440px;
+      height: 100%;
+      overflow: hidden;
+      background: #050506;
+    }
     .shot {
-      min-height: 280px;
       background: #050506 url("poker/scene.png") center 42% / cover no-repeat;
+    }
+    .players {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-start;
+      padding: 36px;
+      background:
+        radial-gradient(ellipse at 22% 78%, rgba(74, 156, 207, 0.34), transparent 55%),
+        radial-gradient(ellipse at 80% 16%, rgba(212, 175, 55, 0.2), transparent 48%),
+        #0c0e12;
+    }
+    .players strong {
+      font-size: clamp(80px, 10vw, 128px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 0.8;
+    }
+    .players span {
+      margin-top: 16px;
+      color: var(--blue);
+      font-size: 13px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
     }
     .viewer {
       position: relative;
-      min-height: 420px;
+      min-height: 440px;
+      height: 100%;
       background:
         radial-gradient(ellipse at 50% 62%, #1a1d24 0%, #07080b 68%);
     }
@@ -110,7 +151,10 @@
     }
     .viewer-status[hidden] { display: none; }
     .copy {
-      padding: 22px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 28px 32px;
     }
     .label {
       font-size: 12px;
@@ -124,11 +168,13 @@
       letter-spacing: 0.03em;
     }
     p { margin: 0; }
-    .copy p, .plain p {
+    .copy p {
       color: var(--muted);
       font-size: 16px;
       line-height: 1.45;
     }
+    a.card:hover .go { border-color: var(--blue); color: var(--blue); }
+    .card .go { align-self: flex-start; }
     .go {
       display: inline-flex;
       align-items: center;
@@ -143,8 +189,6 @@
       text-decoration: none;
     }
     .go:hover { border-color: var(--blue); color: var(--blue); }
-    .plain { padding: 22px 22px 24px; }
-    .plain h2 { font-size: 22px; }
     footer {
       display: flex;
       flex-wrap: wrap;
@@ -162,26 +206,6 @@
       text-decoration: none;
     }
     footer a:hover { color: var(--ink); }
-    .previews {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 16px;
-    }
-    .preview { padding: 0 0 18px; overflow: hidden; }
-    .mini {
-      height: 196px;
-      overflow: hidden;
-      padding: 12px;
-    }
-    .mini .cap {
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: 0.04em;
-    }
-    .preview .copy { padding: 14px 16px 0; }
-    .preview h2 { font-size: 22px; }
     .phone {
       width: 168px;
       height: 100%;
@@ -311,6 +335,113 @@
       background: linear-gradient(160deg, #facc15, #171717 70%);
     }
     .pcard span { display: block; margin-top: 6px; font-size: 10px; color: #d4d4d4; }
+    .stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      background:
+        radial-gradient(ellipse at 50% 42%, #1a1d24 0%, #07080b 72%);
+    }
+    .stage .phone {
+      width: 230px;
+      height: auto;
+      padding: 10px 10px 14px;
+      border-radius: 28px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+    .stage .screen { height: auto; padding-bottom: 10px; }
+    .stage .books,
+    .stage .shop {
+      width: min(100%, 480px);
+      height: auto;
+    }
+    .stage .books { padding: 22px 24px; }
+    .stage .books .brand { font-size: 32px; }
+    .stage .books table { font-size: 16px; }
+    .stage .books td { padding: 12px 0; }
+    .stage .pills { margin: 14px 0 16px; }
+    .stage .pills i { font-size: 13px; padding: 4px 10px; }
+    .stage .shop { padding: 22px; }
+    .stage .shop .k { font-size: 12px; }
+    .stage .shop h3 { font-size: 26px; margin: 6px 0 16px; }
+    .stage .pcard { height: 168px; padding: 10px; }
+    .stage .pcard b { height: 104px; }
+    .stage .pcard span { font-size: 13px; margin-top: 10px; }
+    .slider-controls {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .project-tabs {
+      display: flex;
+      flex: 1;
+      gap: 4px;
+      min-width: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+    }
+    .project-tabs::-webkit-scrollbar { display: none; }
+    .project-tabs button {
+      position: relative;
+      flex: 1 0 auto;
+      appearance: none;
+      margin: 0;
+      border: 0;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: 8px 10px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .project-tabs button[aria-selected="true"] { color: var(--ink); }
+    .project-tabs button:hover { color: var(--ink); }
+    .project-tabs .meter {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: var(--blue);
+      pointer-events: none;
+    }
+    .arrow, .pause {
+      flex: 0 0 auto;
+      appearance: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+    }
+    .arrow {
+      width: 44px;
+      min-height: 44px;
+      font-size: 22px;
+      line-height: 1;
+    }
+    .pause {
+      min-height: 44px;
+      padding: 0 12px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .arrow:hover, .pause:hover { border-color: var(--blue); color: var(--blue); }
+    .arrow:focus-visible,
+    .pause:focus-visible,
+    .project-tabs button:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
+    }
     .tabs {
       display: flex;
       gap: 4px;
@@ -354,10 +485,17 @@
     .work[hidden],
     .overview[hidden] { display: none; }
     @media (max-width: 800px) {
-      a.feature, article.feature, .previews { grid-template-columns: 1fr; }
-      .shot { min-height: 200px; }
-      .viewer { min-height: 300px; }
-      .hero { padding: 28px 0 24px; }
+      .card { grid-template-columns: 1fr; min-height: 0; }
+      .visual, .viewer { min-height: 240px; height: 240px; }
+      .stage { padding: 16px; }
+      .stage .phone { width: 148px; }
+      .copy { min-height: 196px; padding: 18px 18px 20px; }
+      .project-tabs button { flex: 0 0 auto; }
+      .hero { padding: 28px 0 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .track { transition: none; }
+      .pause, .meter { display: none; }
     }
   </style>
 </head>
@@ -392,108 +530,148 @@
     </section>
 
     <section class="work" id="work-panel" role="tabpanel" aria-labelledby="work">
-      <a class="feature" href="/poker/">
-        <div class="shot" role="img" aria-label="A frame from the poker stream"></div>
-        <div class="copy">
-          <div class="label">Stream</div>
-          <h2>Poker broadcast</h2>
-          <p>One table and one webcam. Chat from both platforms sits in one column. The top bar follows the game that is on screen.</p>
-        </div>
-      </a>
-
-      <a class="plain" href="/asangue/">
-        <div class="label">Game</div>
-        <h2>Asangue</h2>
-        <p>A text-based mafia game with more than 150 active players.</p>
-      </a>
-
-      <article class="feature" id="cars">
-        <div class="viewer">
-          <canvas id="car-view" aria-label="A Porsche 911 GT3 RS model turning on a dark stage, with a number plate that reads Jeroen"></canvas>
-          <p class="viewer-name">Porsche 911 GT3 RS</p>
-          <p class="viewer-hint">Drag to turn</p>
-          <p class="viewer-status" id="car-status">Loading the car</p>
-        </div>
-        <div class="copy">
-          <div class="label">3D</div>
-          <h2>Car models</h2>
-          <p>The cars in Asangue are models. This is a Porsche 911 GT3 RS, with a plate on the back. Drag it to turn it.</p>
-          <a class="go" href="https://www.asangue.com">asangue.com</a>
-        </div>
-      </article>
-
-      <div class="previews">
-        <a class="preview" href="/agenda/">
-          <div class="mini">
-            <div class="phone" role="img" aria-label="The planner on a phone, open on Friday, with Sport and Asangue on the day.">
-              <div class="screen">
-                <div class="top">
-                  <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span aria-hidden="true">‹</span>
-                  <time class="clock">09:41</time>
-                  <span aria-hidden="true">›</span>
-                  <span aria-hidden="true">+</span>
+      <div class="slider" id="projects" aria-roledescription="carousel" aria-label="Projects">
+        <div class="viewport">
+          <div class="track">
+            <div class="slide" id="slide-poker" role="tabpanel" aria-labelledby="tab-poker">
+              <a class="card" href="/poker/" draggable="false">
+                <div class="visual shot" aria-hidden="true"></div>
+                <div class="copy">
+                  <div class="label">Stream</div>
+                  <h2>Poker broadcast</h2>
+                  <p>One table and one webcam. Chat from both platforms sits in one column. The top bar follows the game that is on screen.</p>
+                  <span class="go">Open</span>
                 </div>
-                <p class="bridge"><strong>07/12 – 13/12</strong><span>week 50</span></p>
-                <div class="days" aria-hidden="true">
-                  <div><b>ma</b>7</div>
-                  <div><b>di</b>8</div>
-                  <div><b>wo</b>9</div>
-                  <div><b>do</b>10</div>
-                  <div class="on"><b>vr</b>11</div>
-                  <div><b>za</b>12</div>
-                  <div><b>zo</b>13</div>
+              </a>
+            </div>
+
+            <div class="slide" id="slide-asangue" role="tabpanel" aria-labelledby="tab-asangue">
+              <a class="card" href="/asangue/" draggable="false">
+                <div class="visual players" aria-hidden="true">
+                  <strong>150+</strong>
+                  <span>Active players</span>
                 </div>
-                <div class="task" style="background:#f6d365"><span>08:00</span><strong>Sport</strong></div>
-                <div class="task" style="background:#b7d7a8"><span>09:00</span><strong>Asangue</strong></div>
-                <div class="task" style="background:#a9d4f5"><span>11:00</span><strong>Poker</strong></div>
-              </div>
+                <div class="copy">
+                  <div class="label">Game</div>
+                  <h2>Asangue</h2>
+                  <p>A text-based mafia game with more than 150 active players.</p>
+                  <span class="go">Open</span>
+                </div>
+              </a>
             </div>
-          </div>
-          <div class="copy">
-            <div class="label">Planner</div>
-            <h2>Agenda planner</h2>
-            <p>A very personalized planner, especially made for me.</p>
-          </div>
-        </a>
 
-        <a class="preview" href="/facturen/">
-          <div class="mini" aria-hidden="true">
-            <div class="books">
-              <div class="brand">Facturen</div>
-              <div class="pills"><i class="on">Statements</i><i>Invoices</i><i>Suppliers</i></div>
-              <table>
-                <tr><td>Hosting</td><td class="wait">To collect</td><td>€48.00</td></tr>
-                <tr><td>Software</td><td class="wait">To collect</td><td>€22.00</td></tr>
-                <tr><td>Office</td><td>Ready</td><td>€15.40</td></tr>
-              </table>
+            <div class="slide" id="slide-cars" role="tabpanel" aria-labelledby="tab-cars">
+              <article class="card" id="cars">
+                <div class="visual viewer">
+                  <canvas id="car-view" aria-label="A Porsche 911 GT3 RS model turning on a dark stage, with a number plate that reads Jeroen"></canvas>
+                  <p class="viewer-name">Porsche 911 GT3 RS</p>
+                  <p class="viewer-hint">Drag to turn</p>
+                  <p class="viewer-status" id="car-status">Loading the car</p>
+                </div>
+                <div class="copy">
+                  <div class="label">3D</div>
+                  <h2>Car models</h2>
+                  <p>The cars in Asangue are models. This is a Porsche 911 GT3 RS, with a plate on the back. Drag it to turn it.</p>
+                  <a class="go" href="https://www.asangue.com">asangue.com</a>
+                </div>
+              </article>
             </div>
-          </div>
-          <div class="copy">
-            <div class="label">Books</div>
-            <h2>Boekhouding</h2>
-            <p>A statement comes in. Lines that still need an invoice stay marked.</p>
-          </div>
-        </a>
 
-        <a class="preview" href="/pokemon/">
-          <div class="mini">
-            <div class="shop">
-              <div class="k">Private sale</div>
-              <h3>Pokémon Europe</h3>
-              <div class="cards">
-                <div class="pcard"><b></b><span>From the collection</span></div>
-                <div class="pcard"><b></b><span>Photographed</span></div>
-                <div class="pcard"><b></b><span>Front and back</span></div>
-              </div>
+            <div class="slide" id="slide-agenda" role="tabpanel" aria-labelledby="tab-agenda">
+              <a class="card" href="/agenda/" draggable="false">
+                <div class="visual stage" aria-hidden="true">
+                  <div class="phone">
+                    <div class="screen">
+                      <div class="top">
+                        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span aria-hidden="true">‹</span>
+                        <time class="clock">09:41</time>
+                        <span aria-hidden="true">›</span>
+                        <span aria-hidden="true">+</span>
+                      </div>
+                      <p class="bridge"><strong>07/12 – 13/12</strong><span>week 50</span></p>
+                      <div class="days" aria-hidden="true">
+                        <div><b>ma</b>7</div>
+                        <div><b>di</b>8</div>
+                        <div><b>wo</b>9</div>
+                        <div><b>do</b>10</div>
+                        <div class="on"><b>vr</b>11</div>
+                        <div><b>za</b>12</div>
+                        <div><b>zo</b>13</div>
+                      </div>
+                      <div class="task" style="background:#f6d365"><span>08:00</span><strong>Sport</strong></div>
+                      <div class="task" style="background:#b7d7a8"><span>09:00</span><strong>Asangue</strong></div>
+                      <div class="task" style="background:#a9d4f5"><span>11:00</span><strong>Poker</strong></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="copy">
+                  <div class="label">Planner</div>
+                  <h2>Agenda planner</h2>
+                  <p>A very personalized planner, especially made for me.</p>
+                  <span class="go">Open</span>
+                </div>
+              </a>
+            </div>
+
+            <div class="slide" id="slide-books" role="tabpanel" aria-labelledby="tab-books">
+              <a class="card" href="/facturen/" draggable="false">
+                <div class="visual stage" aria-hidden="true">
+                  <div class="books">
+                    <div class="brand">Facturen</div>
+                    <div class="pills"><i class="on">Statements</i><i>Invoices</i><i>Suppliers</i></div>
+                    <table>
+                      <tr><td>Hosting</td><td class="wait">To collect</td><td>€48.00</td></tr>
+                      <tr><td>Software</td><td class="wait">To collect</td><td>€22.00</td></tr>
+                      <tr><td>Office</td><td>Ready</td><td>€15.40</td></tr>
+                    </table>
+                  </div>
+                </div>
+                <div class="copy">
+                  <div class="label">Books</div>
+                  <h2>Boekhouding</h2>
+                  <p>A statement comes in. Lines that still need an invoice stay marked.</p>
+                  <span class="go">Open</span>
+                </div>
+              </a>
+            </div>
+
+            <div class="slide" id="slide-pokemon" role="tabpanel" aria-labelledby="tab-pokemon">
+              <a class="card" href="/pokemon/" draggable="false">
+                <div class="visual stage" aria-hidden="true">
+                  <div class="shop">
+                    <div class="k">Private sale</div>
+                    <h3>Pokémon Europe</h3>
+                    <div class="cards">
+                      <div class="pcard"><b></b><span>From the collection</span></div>
+                      <div class="pcard"><b></b><span>Photographed</span></div>
+                      <div class="pcard"><b></b><span>Front and back</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="copy">
+                  <div class="label">Shop</div>
+                  <h2>Pokémon Europe</h2>
+                  <p>Add money, pick a photographed card, and ask for one delivery.</p>
+                  <span class="go">Open</span>
+                </div>
+              </a>
             </div>
           </div>
-          <div class="copy">
-            <div class="label">Shop</div>
-            <h2>Pokémon Europe</h2>
-            <p>Add money, pick a photographed card, and ask for one delivery.</p>
+        </div>
+        <div class="slider-controls">
+          <button type="button" class="arrow" data-dir="-1" aria-label="Previous project">‹</button>
+          <div class="project-tabs" role="tablist" aria-label="Projects">
+            <button type="button" role="tab" id="tab-poker" aria-controls="slide-poker" aria-selected="true">Poker<span class="meter" aria-hidden="true"></span></button>
+            <button type="button" role="tab" id="tab-asangue" aria-controls="slide-asangue" aria-selected="false" tabindex="-1">Asangue<span class="meter"></span></button>
+            <button type="button" role="tab" id="tab-cars" aria-controls="slide-cars" aria-selected="false" tabindex="-1">Cars<span class="meter"></span></button>
+            <button type="button" role="tab" id="tab-agenda" aria-controls="slide-agenda" aria-selected="false" tabindex="-1">Agenda<span class="meter"></span></button>
+            <button type="button" role="tab" id="tab-books" aria-controls="slide-books" aria-selected="false" tabindex="-1">Books<span class="meter"></span></button>
+            <button type="button" role="tab" id="tab-pokemon" aria-controls="slide-pokemon" aria-selected="false" tabindex="-1">Pokémon<span class="meter"></span></button>
           </div>
-        </a>
+          <button type="button" class="arrow" data-dir="1" aria-label="Next project">›</button>
+          <button type="button" class="pause" aria-pressed="false">Pause</button>
+        </div>
       </div>
     </section>
 
@@ -559,6 +737,183 @@
 
     window.addEventListener("hashchange", () => selectTab(tabFromHash()));
     selectTab(tabFromHash());
+  </script>
+  <script>
+    (function () {
+      const root = document.querySelector(".slider");
+      if (!root) return;
+      const track = root.querySelector(".track");
+      const viewport = root.querySelector(".viewport");
+      const slides = Array.from(root.querySelectorAll(".slide"));
+      const tabs = Array.from(root.querySelectorAll(".project-tabs [role='tab']"));
+      const workPanel = document.getElementById("work-panel");
+      const pauseBtn = root.querySelector(".pause");
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      const DURATION = 7000;
+      const holds = new Set();
+      let index = 0;
+      let elapsed = 0;
+      let last = 0;
+      let drag = null;
+      let suppressClick = false;
+
+      function paused() {
+        return holds.size > 0 || reduced || workPanel.hidden;
+      }
+
+      function setHold(name, on) {
+        if (on) holds.add(name);
+        else holds.delete(name);
+      }
+
+      function revealTab(tab) {
+        const scroller = tab.parentElement;
+        const pad = 8;
+        const left = tab.offsetLeft;
+        const right = left + tab.offsetWidth;
+        const viewRight = scroller.scrollLeft + scroller.clientWidth;
+        const behavior = reduced ? "auto" : "smooth";
+        if (left < scroller.scrollLeft) scroller.scrollTo({ left: Math.max(0, left - pad), behavior });
+        else if (right > viewRight) scroller.scrollTo({ left: right - scroller.clientWidth + pad, behavior });
+      }
+
+      function show(next) {
+        index = (next + slides.length) % slides.length;
+        elapsed = 0;
+        track.style.transition = reduced ? "none" : "";
+        if (!reduced) void track.offsetWidth;
+        track.style.transform = "translateX(" + (-index * 100) + "%)";
+        slides.forEach((slide, i) => {
+          const on = i === index;
+          slide.inert = !on;
+          if (on) slide.removeAttribute("aria-hidden");
+          else slide.setAttribute("aria-hidden", "true");
+        });
+        tabs.forEach((tab, i) => {
+          const on = i === index;
+          tab.setAttribute("aria-selected", on ? "true" : "false");
+          tab.tabIndex = on ? 0 : -1;
+          const meter = tab.querySelector(".meter");
+          if (meter) meter.style.width = "0";
+          if (on) revealTab(tab);
+        });
+      }
+
+      function frame(now) {
+        if (!last) last = now;
+        const dt = now - last;
+        last = now;
+        if (!paused()) {
+          elapsed += dt;
+          if (elapsed >= DURATION) show(index + 1);
+        }
+        const meter = tabs[index].querySelector(".meter");
+        if (meter) meter.style.width = reduced ? "0" : Math.min(100, (elapsed / DURATION) * 100) + "%";
+        requestAnimationFrame(frame);
+      }
+
+      root.querySelectorAll(".arrow").forEach((button) => {
+        button.addEventListener("click", () => show(index + Number(button.dataset.dir)));
+      });
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => show(i));
+        tab.addEventListener("keydown", (event) => {
+          const side = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+          if (!side) return;
+          event.preventDefault();
+          const next = (i + side + tabs.length) % tabs.length;
+          show(next);
+          tabs[next].focus();
+        });
+      });
+
+      pauseBtn.addEventListener("click", () => {
+        const on = !holds.has("user");
+        setHold("user", on);
+        pauseBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        pauseBtn.textContent = on ? "Play" : "Pause";
+      });
+
+      if (canHover) {
+        root.addEventListener("pointerenter", () => setHold("hover", true));
+        root.addEventListener("pointerleave", () => setHold("hover", false));
+      }
+      root.addEventListener("focusin", () => setHold("focus", true));
+      root.addEventListener("focusout", (event) => {
+        if (!root.contains(event.relatedTarget)) setHold("focus", false);
+      });
+      root.addEventListener("pointerdown", () => setHold("down", true));
+
+      window.addEventListener("pointerup", (event) => {
+        setHold("down", false);
+        if (event.target.closest && event.target.closest("canvas")) elapsed = 0;
+        if (!drag || event.pointerId !== drag.id) return;
+        const dx = event.clientX - drag.x;
+        const active = drag.active;
+        drag = null;
+        if (!active) return;
+        suppressClick = true;
+        const width = viewport.clientWidth || 1;
+        if (Math.abs(dx) > Math.min(72, width * 0.16)) show(index + (dx < 0 ? 1 : -1));
+        else show(index);
+        window.setTimeout(() => { suppressClick = false; }, 350);
+      });
+      window.addEventListener("pointercancel", (event) => {
+        setHold("down", false);
+        if (!drag || event.pointerId !== drag.id) return;
+        drag = null;
+        show(index);
+      });
+
+      viewport.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0) return;
+        if (event.target.closest("canvas, button, a.go")) return;
+        drag = { x: event.clientX, y: event.clientY, id: event.pointerId, active: false };
+      });
+      viewport.addEventListener("pointermove", (event) => {
+        if (!drag || event.pointerId !== drag.id) return;
+        const dx = event.clientX - drag.x;
+        const dy = event.clientY - drag.y;
+        if (!drag.active) {
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+          if (Math.abs(dy) > Math.abs(dx)) {
+            drag = null;
+            return;
+          }
+          drag.active = true;
+        }
+        track.style.transition = "none";
+        track.style.transform = "translateX(calc(" + (-index * 100) + "% + " + dx + "px))";
+      });
+      viewport.addEventListener("click", (event) => {
+        if (!suppressClick) return;
+        event.preventDefault();
+        event.stopPropagation();
+        suppressClick = false;
+      }, true);
+
+      root.addEventListener("keydown", (event) => {
+        if (event.target.closest(".project-tabs")) return;
+        const side = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+        if (!side) return;
+        event.preventDefault();
+        show(index + side);
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        setHold("hidden", document.hidden);
+        last = 0;
+      });
+      window.addEventListener("hashchange", () => {
+        if (location.hash === "#cars") show(slides.findIndex((slide) => slide.querySelector("#cars")));
+      });
+
+      const carsIndex = slides.findIndex((slide) => slide.querySelector("#cars"));
+      show(location.hash === "#cars" && carsIndex >= 0 ? carsIndex : 0);
+      if (!reduced) requestAnimationFrame(frame);
+    })();
   </script>
   <script type="importmap">
     {
