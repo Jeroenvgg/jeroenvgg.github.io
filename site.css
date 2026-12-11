@@ -71,7 +71,41 @@ html { color-scheme: dark; }
   padding: 0 12px;
 }
 .site-nav a.contact:hover { color: var(--ink); }
+.site-nav details { margin: 0; }
+.site-nav summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+.site-nav summary::-webkit-details-marker { display: none; }
+.site-nav summary::marker { content: ""; }
+.site-nav summary:hover,
+.site-nav details[open] summary { color: var(--ink); }
+.site-nav details:not([open]) .work-menu { display: none; }
+.site-nav details[open] .work-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+  margin: 0;
+  padding: 0 0 8px;
+}
+.site-nav .work-menu a {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
 .site-nav a:focus-visible,
+.site-nav summary:focus-visible,
 .site-nav .mark:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;

@@ -479,9 +479,7 @@
       color: var(--ink);
       font-size: 18px;
     }
-    body[data-view="work"] .hero p,
     body[data-view="about"] .hero p { display: none; }
-    body[data-view="work"] .hero,
     body[data-view="about"] .hero { padding-bottom: 8px; }
     .work[hidden],
     .about[hidden] { display: none; }
@@ -505,10 +503,20 @@
     <a class="mark" href="#home">Jeroen Van Gelder</a>
     <ul>
       <li><a href="#home" id="nav-home" aria-current="page">Home</a></li>
-      <li><a href="#work" id="nav-work">Work</a></li>
+      <li>
+        <details id="work-menu">
+          <summary>Work</summary>
+          <ul class="work-menu">
+            <li><a href="/asangue/">Asangue</a></li>
+            <li><a href="#cars">Cars</a></li>
+            <li><a href="/poker/">Stream</a></li>
+            <li><a href="/agenda/">Agenda</a></li>
+            <li><a href="/facturen/">Books</a></li>
+            <li><a href="/pokemon/">Pokémon</a></li>
+          </ul>
+        </details>
+      </li>
       <li><a href="#about" id="nav-about">About</a></li>
-      <li><a href="/poker/">Stream</a></li>
-      <li><a href="/asangue/">Asangue</a></li>
       <li><a class="contact" href="mailto:jeroen@asangue.com">Contact</a></li>
     </ul>
   </nav>
@@ -532,8 +540,7 @@
       </div>
     </section>
 
-    <section class="work" id="work" hidden aria-labelledby="work-title">
-      <h2 class="section-title" id="work-title">Work</h2>
+    <section class="showcase" id="showcase" aria-label="Projects">
       <div class="slider" id="projects" aria-roledescription="carousel" aria-label="Projects">
         <div class="slider-controls">
           <button type="button" class="arrow" data-dir="-1" aria-label="Previous project">‹</button>
@@ -688,12 +695,13 @@
   </div>
   <script>
     const panels = {
-      work: document.getElementById("work"),
+      home: document.getElementById("showcase"),
       about: document.getElementById("about"),
     };
+    const workMenu = document.getElementById("work-menu");
 
     function markNav(name) {
-      ["home", "work", "about"].forEach((key) => {
+      ["home", "about"].forEach((key) => {
         const link = document.getElementById("nav-" + key);
         if (!link) return;
         if (key === name) link.setAttribute("aria-current", "page");
@@ -704,17 +712,24 @@
     function viewFromHash() {
       const hash = location.hash;
       if (hash === "#about" || hash === "#overview") return "about";
-      if (hash === "#work" || hash === "#cars") return "work";
       return "home";
     }
 
     function selectView(name) {
-      panels.work.hidden = name !== "work";
+      panels.home.hidden = name !== "home";
       panels.about.hidden = name !== "about";
       document.body.dataset.view = name;
       markNav(name);
-      const panel = panels[name];
-      if (panel) panel.scrollIntoView({ block: "start" });
+      if (name === "about") panels.about.scrollIntoView({ block: "start" });
+      if (workMenu) workMenu.open = location.hash === "#work";
+    }
+
+    if (workMenu) {
+      workMenu.addEventListener("toggle", () => {
+        if (!workMenu.open && location.hash === "#work") {
+          history.replaceState(null, "", location.pathname + location.search);
+        }
+      });
     }
 
     window.addEventListener("hashchange", () => selectView(viewFromHash()));
@@ -728,7 +743,7 @@
       const viewport = root.querySelector(".viewport");
       const slides = Array.from(root.querySelectorAll(".slide"));
       const tabs = Array.from(root.querySelectorAll(".project-tabs [role='tab']"));
-      const workPanel = document.getElementById("work");
+      const workPanel = document.getElementById("showcase");
       const pauseBtn = root.querySelector(".pause");
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
