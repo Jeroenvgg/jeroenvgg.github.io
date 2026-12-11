@@ -10,10 +10,11 @@
     body { margin: 0; background: #07080b; color: #f3f5f7; font-family: Bahnschrift, "Segoe UI", sans-serif; }
     .wrap { max-width: 720px; margin: 0 auto; padding: 8px max(22px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); }
     h1 { margin: 16px 0 8px; font-size: clamp(30px, 9vw, 36px); }
-    .one { margin: 0 0 22px; color: #8b939c; font-size: 18px; line-height: 1.4; }
+    .one { max-width: 40em; margin: 0; color: #8b939c; font-size: 18px; line-height: 1.45; }
+    .one + .one { margin-top: 14px; }
     .phone {
       width: min(340px, 100%);
-      margin: 0 auto;
+      margin: 22px auto 0;
       padding: 12px 12px 16px;
       border-radius: 36px;
       background: #16181d;
@@ -163,7 +164,8 @@
   </nav>
   <div class="wrap">
     <h1>Agenda planner</h1>
-    <p class="one">A very personalized planner, especially made for me.</p>
+    <p class="one">A planner I made for myself, and that I can change to fit the way I live. A day is my own overview of what I am going to do.</p>
+    <p class="one">When the trash has to go out, I upload my Castrely trash calendar, and those days land on the agenda. Medication stays on the day I should take it. I make appointments, I set goals, and I divide a task into goals.</p>
     <div class="phone">
       <div class="screen" role="img" aria-label="The planner on a phone, open on Friday 11 December. The day has Sport, Asangue, and Poker.">
         <div class="top">
