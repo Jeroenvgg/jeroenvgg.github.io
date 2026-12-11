@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#07080b" />
   <link rel="stylesheet" href="/site.css" />
   <title>Jeroen Van Gelder</title>
-  <meta name="description" content="Jeroen Van Gelder builds software, 3D cars, and the production for a poker stream. The poker preview and Asangue live here." />
+  <meta name="description" content="Jeroen Van Gelder builds software, 3D cars, and the production for a stream. The stream preview and Asangue live here." />
   <style>
     :root {
       --bg: #07080b;
@@ -506,7 +506,7 @@
       <li><a class="home" href="/" aria-current="page">Home</a></li>
       <li><a href="#work" id="nav-work">Work</a></li>
       <li><a href="#overview" id="nav-overview">Overview</a></li>
-      <li><a href="/poker/">Poker</a></li>
+      <li><a href="/poker/">Stream</a></li>
       <li><a href="/asangue/">Asangue</a></li>
       <li><a class="contact" href="mailto:jeroen@asangue.com">Contact</a></li>
     </ul>
@@ -533,18 +533,6 @@
       <div class="slider" id="projects" aria-roledescription="carousel" aria-label="Projects">
         <div class="viewport">
           <div class="track">
-            <div class="slide" id="slide-poker" role="tabpanel" aria-labelledby="tab-poker">
-              <a class="card" href="/poker/" draggable="false">
-                <div class="visual shot" aria-hidden="true"></div>
-                <div class="copy">
-                  <div class="label">Stream</div>
-                  <h2>Poker broadcast</h2>
-                  <p>One table and one webcam. Chat from both platforms sits in one column. The top bar follows the game that is on screen.</p>
-                  <span class="go">Open</span>
-                </div>
-              </a>
-            </div>
-
             <div class="slide" id="slide-asangue" role="tabpanel" aria-labelledby="tab-asangue">
               <a class="card" href="/asangue/" draggable="false">
                 <div class="visual players" aria-hidden="true">
@@ -575,6 +563,18 @@
                   <a class="go" href="https://www.asangue.com">asangue.com</a>
                 </div>
               </article>
+            </div>
+
+            <div class="slide" id="slide-stream" role="tabpanel" aria-labelledby="tab-stream">
+              <a class="card" href="/poker/" draggable="false">
+                <div class="visual shot" aria-hidden="true"></div>
+                <div class="copy">
+                  <div class="label">Live</div>
+                  <h2>Stream</h2>
+                  <p>One table and one webcam. Chat from both platforms sits in one column. The top bar follows the game that is on screen.</p>
+                  <span class="go">Open</span>
+                </div>
+              </a>
             </div>
 
             <div class="slide" id="slide-agenda" role="tabpanel" aria-labelledby="tab-agenda">
@@ -662,9 +662,9 @@
         <div class="slider-controls">
           <button type="button" class="arrow" data-dir="-1" aria-label="Previous project">‹</button>
           <div class="project-tabs" role="tablist" aria-label="Projects">
-            <button type="button" role="tab" id="tab-poker" aria-controls="slide-poker" aria-selected="true">Poker<span class="meter" aria-hidden="true"></span></button>
-            <button type="button" role="tab" id="tab-asangue" aria-controls="slide-asangue" aria-selected="false" tabindex="-1">Asangue<span class="meter"></span></button>
+            <button type="button" role="tab" id="tab-asangue" aria-controls="slide-asangue" aria-selected="true">Asangue<span class="meter" aria-hidden="true"></span></button>
             <button type="button" role="tab" id="tab-cars" aria-controls="slide-cars" aria-selected="false" tabindex="-1">Cars<span class="meter"></span></button>
+            <button type="button" role="tab" id="tab-stream" aria-controls="slide-stream" aria-selected="false" tabindex="-1">Stream<span class="meter"></span></button>
             <button type="button" role="tab" id="tab-agenda" aria-controls="slide-agenda" aria-selected="false" tabindex="-1">Agenda<span class="meter"></span></button>
             <button type="button" role="tab" id="tab-books" aria-controls="slide-books" aria-selected="false" tabindex="-1">Books<span class="meter"></span></button>
             <button type="button" role="tab" id="tab-pokemon" aria-controls="slide-pokemon" aria-selected="false" tabindex="-1">Pokémon<span class="meter"></span></button>
