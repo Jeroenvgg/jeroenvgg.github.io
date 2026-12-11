@@ -1,0 +1,84 @@
+:root {
+  --bg: #07080b;
+  --ink: #f3f5f7;
+  --muted: #8b939c;
+  --blue: #4a9ccf;
+}
+html { color-scheme: dark; }
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin: 0;
+  padding: max(8px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) 8px max(22px, env(safe-area-inset-left));
+  background: rgba(7, 8, 11, 0.94);
+  backdrop-filter: blur(12px);
+  font-family: Bahnschrift, "Segoe UI", sans-serif;
+}
+.site-nav .mark {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--blue);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-nav li { flex: 0 0 auto; }
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-nav a.home:not([aria-current="page"])::before {
+  content: "←\00a0";
+  letter-spacing: 0;
+}
+.site-nav a.home:not([aria-current="page"]) { color: var(--blue); }
+.site-nav a:hover,
+.site-nav a.home:not([aria-current="page"]):hover,
+.site-nav a[aria-current="page"] { color: var(--ink); }
+.site-nav a.contact {
+  margin-left: 6px;
+  border: 1px solid var(--blue);
+  color: var(--blue);
+  padding: 0 12px;
+}
+.site-nav a.contact:hover { color: var(--ink); }
+.site-nav a:focus-visible,
+.site-nav .mark:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (max-width: 800px) {
+  .site-nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .site-nav ul { justify-content: flex-start; }
+  .site-nav a.contact { margin-left: 0; }
+}

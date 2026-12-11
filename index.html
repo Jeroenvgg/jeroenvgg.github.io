@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080b" />
+  <link rel="stylesheet" href="/site.css" />
   <title>Jeroen Van Gelder</title>
-  <meta name="description" content="Jeroen Van Gelder builds software and the production for a poker stream. The poker preview and Asangue live here." />
+  <meta name="description" content="Jeroen Van Gelder builds software, 3D cars, and the production for a poker stream. The poker preview and Asangue live here." />
   <style>
     :root {
       --bg: #07080b;
@@ -25,36 +27,8 @@
     .wrap {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 28px 22px 64px;
+      padding: 0 max(22px, env(safe-area-inset-right)) max(64px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
     }
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .mark {
-      font-size: 13px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--blue);
-    }
-    nav ul {
-      display: flex;
-      gap: 18px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    nav a {
-      color: var(--muted);
-      font-size: 13px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      text-decoration: none;
-    }
-    nav a:hover { color: var(--ink); }
     .hero {
       padding: 72px 0 36px;
     }
@@ -83,15 +57,58 @@
       border-top: 2px solid var(--blue);
     }
     a.plain, a.preview { display: block; }
-    a.feature {
+    a.feature, article.feature {
       display: grid;
       grid-template-columns: 1.3fr 1fr;
+    }
+    article.feature {
+      background: var(--panel);
+      border-top: 2px solid var(--blue);
+      scroll-margin-top: 168px;
     }
     a.feature:hover, a.plain:hover, a.preview:hover { border-top-color: #8ec6e6; }
     .shot {
       min-height: 280px;
       background: #050506 url("poker/scene.png") center 42% / cover no-repeat;
     }
+    .viewer {
+      position: relative;
+      min-height: 420px;
+      background:
+        radial-gradient(ellipse at 50% 62%, #1a1d24 0%, #07080b 68%);
+    }
+    .viewer canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .viewer canvas:active { cursor: grabbing; }
+    .viewer-name, .viewer-hint, .viewer-status {
+      position: absolute;
+      margin: 0;
+      pointer-events: none;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .viewer-name, .viewer-hint {
+      color: rgba(243, 245, 247, 0.62);
+      font-size: 12px;
+    }
+    .viewer-name { left: 16px; top: 14px; }
+    .viewer-hint { left: 16px; bottom: 14px; }
+    .viewer-status {
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .viewer-status[hidden] { display: none; }
     .copy {
       padding: 22px 22px 24px;
     }
@@ -113,7 +130,9 @@
       line-height: 1.45;
     }
     .go {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       margin-top: 18px;
       padding: 10px 14px;
       border: 1px solid var(--line);
@@ -123,16 +142,7 @@
       text-transform: uppercase;
       text-decoration: none;
     }
-    .go {
-      min-height: 44px;
-    }
     .go:hover { border-color: var(--blue); color: var(--blue); }
-    nav a.contact {
-      border: 1px solid var(--blue);
-      color: var(--blue);
-      padding: 0 12px;
-    }
-    nav a.contact:hover { color: var(--ink); }
     .pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -280,37 +290,79 @@
       background: linear-gradient(160deg, #facc15, #171717 70%);
     }
     .pcard span { display: block; margin-top: 6px; font-size: 10px; color: #d4d4d4; }
+    .passions { margin: 8px 0 8px; }
+    .passions h2 {
+      margin: 10px 0 16px;
+      font-size: clamp(28px, 5vw, 40px);
+    }
+    .passions ul {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .passions li {
+      background: var(--panel);
+      border-top: 2px solid var(--blue);
+      padding: 16px 16px 18px;
+    }
+    .passions h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      letter-spacing: 0.03em;
+    }
+    .passions p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    @media (min-width: 801px) {
+      .passions ul { grid-template-columns: 0.7fr 0.9fr 1.4fr; }
+    }
     @media (max-width: 800px) {
-      a.feature, .pair, .previews { grid-template-columns: 1fr; }
+      a.feature, article.feature, .pair, .previews { grid-template-columns: 1fr; }
       .shot { min-height: 200px; }
+      .viewer { min-height: 300px; }
       .hero { padding: 28px 0 24px; }
-      nav {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0;
-      }
-      nav ul { gap: 2px 4px; width: 100%; }
-      nav ul a { padding: 0 12px; }
     }
   </style>
 </head>
 <body>
+  <nav class="site-nav" aria-label="Site">
+    <a class="mark" href="/">Jeroen Van Gelder</a>
+    <ul>
+      <li><a class="home" href="/" aria-current="page">Home</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="/poker/">Poker</a></li>
+      <li><a href="/asangue/">Asangue</a></li>
+      <li><a class="contact" href="mailto:jeroen@asangue.com">Contact</a></li>
+    </ul>
+  </nav>
   <div class="wrap">
-    <nav>
-      <a class="mark" href="/">Jeroen Van Gelder</a>
-      <ul>
-        <li><a href="/" aria-current="page">Home</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="/poker/">Poker</a></li>
-        <li><a href="https://www.asangue.com">Asangue</a></li>
-        <li><a class="contact" href="mailto:jeroen@asangue.com">Contact</a></li>
-      </ul>
-    </nav>
-
     <header class="hero">
       <h1>Jeroen<br />Van Gelder</h1>
-      <p>I build software, and the production around a poker stream. Based in Belgium. Sport, poker, and working for myself.</p>
+      <p>I build software, 3D models, and the production around a poker stream. Based in Belgium. Sport, poker, and working for myself.</p>
     </header>
+
+    <section class="passions" id="passions">
+      <div class="label">Passions</div>
+      <h2>What I keep coming back to</h2>
+      <ul>
+        <li>
+          <h3>Poker</h3>
+          <p>The game, and the table.</p>
+        </li>
+        <li>
+          <h3>Architecture</h3>
+          <p>Making the decisions inside software. How a system is put together.</p>
+        </li>
+        <li>
+          <h3>Learning</h3>
+          <p>I like learning new things. I don’t like repetition. I like thrills. With AI, everything is possible, and you can learn literally everything. The biggest advantage of AI, for me, is personalization, and that people can go past their own capacity and learn from the most there is.</p>
+        </li>
+      </ul>
+    </section>
 
     <section class="work" id="work">
       <a class="feature" href="/poker/">
@@ -326,7 +378,7 @@
         <a class="plain" href="/asangue/">
           <div class="label">Game</div>
           <h2>Asangue</h2>
-          <p>Pick a job. Cash, bullets, and rank land on your account.</p>
+          <p>A text-based mafia game with more than 150 active players.</p>
         </a>
         <a class="plain" href="https://twitch.tv/Jeroenvgg">
           <div class="label">On air</div>
@@ -334,6 +386,21 @@
           <p>The stream runs as Jeroenvg on Twitch and Kick. The preview here is the layout, not a saved broadcast.</p>
         </a>
       </div>
+
+      <article class="feature" id="cars">
+        <div class="viewer">
+          <canvas id="car-view" aria-label="A Porsche 911 GT3 RS model turning on a dark stage, with a number plate that reads Jeroen"></canvas>
+          <p class="viewer-name">Porsche 911 GT3 RS</p>
+          <p class="viewer-hint">Drag to turn</p>
+          <p class="viewer-status" id="car-status">Loading the car</p>
+        </div>
+        <div class="copy">
+          <div class="label">3D</div>
+          <h2>Car models</h2>
+          <p>The cars in Asangue are models. This is a Porsche 911 GT3 RS, with a plate on the back. Drag it to turn it.</p>
+          <a class="go" href="https://www.asangue.com">asangue.com</a>
+        </div>
+      </article>
 
       <div class="previews">
         <a class="preview" href="/agenda/">
@@ -406,5 +473,14 @@
       <a href="mailto:jeroen@asangue.com">jeroen@asangue.com</a>
     </footer>
   </div>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="car.js"></script>
 </body>
 </html>
