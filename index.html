@@ -372,7 +372,7 @@
       display: flex;
       align-items: stretch;
       gap: 8px;
-      margin-top: 12px;
+      margin: 0 0 12px;
     }
     .project-tabs {
       display: flex;
@@ -442,48 +442,49 @@
       outline: 2px solid var(--blue);
       outline-offset: 3px;
     }
-    .tabs {
-      display: flex;
-      gap: 4px;
-      margin: 0 0 22px;
-    }
-    .tabs button {
-      appearance: none;
-      margin: 0;
-      border: 0;
-      border-bottom: 2px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font: inherit;
+    .section-title {
+      margin: 8px 0 14px;
       font-size: 13px;
+      font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      min-height: 44px;
-      padding: 0 14px;
-      cursor: pointer;
     }
-    .tabs button[aria-selected="true"] {
-      color: var(--ink);
-      border-bottom-color: var(--blue);
-    }
-    .tabs button:hover { color: var(--ink); }
-    .tabs button:focus-visible {
-      outline: 2px solid var(--blue);
-      outline-offset: 3px;
-    }
-    .overview {
+    .work, .about { scroll-margin-top: 168px; }
+    .about {
       max-width: 640px;
       margin: 0 0 12px;
     }
-    .overview p {
+    .about p {
       margin: 0 0 16px;
       color: var(--muted);
       font-size: 18px;
       line-height: 1.5;
     }
-    .overview .label { display: block; margin: 12px 0 10px; }
+    .about .label { display: block; margin: 12px 0 10px; }
+    .about a.mail {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .about a.mail:hover { color: var(--blue); }
+    .talk {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 22px;
+      margin: 8px 0 0;
+    }
+    .talk .go { margin-top: 0; }
+    .about p.rate {
+      margin: 0;
+      color: var(--ink);
+      font-size: 18px;
+    }
+    body[data-view="work"] .hero p,
+    body[data-view="about"] .hero p { display: none; }
+    body[data-view="work"] .hero,
+    body[data-view="about"] .hero { padding-bottom: 8px; }
     .work[hidden],
-    .overview[hidden] { display: none; }
+    .about[hidden] { display: none; }
     @media (max-width: 800px) {
       .card { grid-template-columns: 1fr; min-height: 0; }
       .visual, .viewer { min-height: 240px; height: 240px; }
@@ -501,11 +502,11 @@
 </head>
 <body>
   <nav class="site-nav" aria-label="Site">
-    <a class="mark" href="/">Jeroen Van Gelder</a>
+    <a class="mark" href="#home">Jeroen Van Gelder</a>
     <ul>
-      <li><a class="home" href="/" aria-current="page">Home</a></li>
+      <li><a href="#home" id="nav-home" aria-current="page">Home</a></li>
       <li><a href="#work" id="nav-work">Work</a></li>
-      <li><a href="#overview" id="nav-overview">Overview</a></li>
+      <li><a href="#about" id="nav-about">About</a></li>
       <li><a href="/poker/">Stream</a></li>
       <li><a href="/asangue/">Asangue</a></li>
       <li><a class="contact" href="mailto:jeroen@asangue.com">Contact</a></li>
@@ -514,23 +515,39 @@
   <div class="wrap">
     <header class="hero">
       <h1>Jeroen<br />Van Gelder</h1>
-      <p>I build software, 3D models, and the production around a poker stream. Based in Belgium. Sport, poker, and working for myself.</p>
+      <p>I build software, 3D models, and dynamic stream displays. Based in Belgium. Sport, poker, and working for myself.</p>
     </header>
 
-    <div class="tabs" role="tablist" aria-label="Home">
-      <button type="button" role="tab" id="work" aria-controls="work-panel" aria-selected="true">Work</button>
-      <button type="button" role="tab" id="overview" aria-controls="overview-panel" aria-selected="false" tabindex="-1">Overview</button>
-    </div>
-
-    <section class="overview" id="overview-panel" role="tabpanel" aria-labelledby="overview" hidden>
+    <section class="about" id="about" hidden aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title">About</h2>
       <p>Poker is the game, and the table. In software I like the architectural decisions: how a system is put together.</p>
       <p>I like learning new things. I don’t like repetition. I like thrills. With AI, everything is possible, and you can learn literally everything. The biggest advantage of AI, for me, is personalization, and that you can learn from a stronger intellectual model than you could produce on your own. You do not have to already think at that level for it to work for you.</p>
       <div class="label">Education</div>
       <p>Economic engineer, specialized in digital architecture. Majors in accountancy and digital agility at the University of Antwerp.</p>
+      <div class="label">Contact</div>
+      <div class="talk">
+        <a class="go" href="mailto:jeroen@asangue.com">Contact me</a>
+        <a class="mail" href="mailto:jeroen@asangue.com">jeroen@asangue.com</a>
+        <p class="rate">€75 an hour</p>
+      </div>
     </section>
 
-    <section class="work" id="work-panel" role="tabpanel" aria-labelledby="work">
+    <section class="work" id="work" hidden aria-labelledby="work-title">
+      <h2 class="section-title" id="work-title">Work</h2>
       <div class="slider" id="projects" aria-roledescription="carousel" aria-label="Projects">
+        <div class="slider-controls">
+          <button type="button" class="arrow" data-dir="-1" aria-label="Previous project">‹</button>
+          <div class="project-tabs" role="tablist" aria-label="Projects">
+            <button type="button" role="tab" id="tab-asangue" aria-controls="slide-asangue" aria-selected="true">Asangue<span class="meter" aria-hidden="true"></span></button>
+            <button type="button" role="tab" id="tab-cars" aria-controls="slide-cars" aria-selected="false" tabindex="-1">Cars<span class="meter"></span></button>
+            <button type="button" role="tab" id="tab-stream" aria-controls="slide-stream" aria-selected="false" tabindex="-1">Stream<span class="meter"></span></button>
+            <button type="button" role="tab" id="tab-agenda" aria-controls="slide-agenda" aria-selected="false" tabindex="-1">Agenda<span class="meter"></span></button>
+            <button type="button" role="tab" id="tab-books" aria-controls="slide-books" aria-selected="false" tabindex="-1">Books<span class="meter"></span></button>
+            <button type="button" role="tab" id="tab-pokemon" aria-controls="slide-pokemon" aria-selected="false" tabindex="-1">Pokémon<span class="meter"></span></button>
+          </div>
+          <button type="button" class="arrow" data-dir="1" aria-label="Next project">›</button>
+          <button type="button" class="pause" aria-pressed="false">Pause</button>
+        </div>
         <div class="viewport">
           <div class="track">
             <div class="slide" id="slide-asangue" role="tabpanel" aria-labelledby="tab-asangue">
@@ -659,24 +676,10 @@
             </div>
           </div>
         </div>
-        <div class="slider-controls">
-          <button type="button" class="arrow" data-dir="-1" aria-label="Previous project">‹</button>
-          <div class="project-tabs" role="tablist" aria-label="Projects">
-            <button type="button" role="tab" id="tab-asangue" aria-controls="slide-asangue" aria-selected="true">Asangue<span class="meter" aria-hidden="true"></span></button>
-            <button type="button" role="tab" id="tab-cars" aria-controls="slide-cars" aria-selected="false" tabindex="-1">Cars<span class="meter"></span></button>
-            <button type="button" role="tab" id="tab-stream" aria-controls="slide-stream" aria-selected="false" tabindex="-1">Stream<span class="meter"></span></button>
-            <button type="button" role="tab" id="tab-agenda" aria-controls="slide-agenda" aria-selected="false" tabindex="-1">Agenda<span class="meter"></span></button>
-            <button type="button" role="tab" id="tab-books" aria-controls="slide-books" aria-selected="false" tabindex="-1">Books<span class="meter"></span></button>
-            <button type="button" role="tab" id="tab-pokemon" aria-controls="slide-pokemon" aria-selected="false" tabindex="-1">Pokémon<span class="meter"></span></button>
-          </div>
-          <button type="button" class="arrow" data-dir="1" aria-label="Next project">›</button>
-          <button type="button" class="pause" aria-pressed="false">Pause</button>
-        </div>
       </div>
     </section>
 
     <footer>
-      <a href="https://github.com/Jeroenvgg">GitHub</a>
       <a href="https://www.instagram.com/jeroen_vangelder/">Instagram</a>
       <a href="https://www.asangue.com">Asangue</a>
       <a href="https://pokemoneurope.com">Pokémon Europe</a>
@@ -684,59 +687,38 @@
     </footer>
   </div>
   <script>
-    const tabButtons = Array.from(document.querySelectorAll('.tabs [role="tab"]'));
     const panels = {
-      work: document.getElementById("work-panel"),
-      overview: document.getElementById("overview-panel"),
+      work: document.getElementById("work"),
+      about: document.getElementById("about"),
     };
 
     function markNav(name) {
-      const navWork = document.getElementById("nav-work");
-      const navOverview = document.getElementById("nav-overview");
-      if (navWork) {
-        if (name === "work") navWork.setAttribute("aria-current", "true");
-        else navWork.removeAttribute("aria-current");
-      }
-      if (navOverview) {
-        if (name === "overview") navOverview.setAttribute("aria-current", "true");
-        else navOverview.removeAttribute("aria-current");
-      }
+      ["home", "work", "about"].forEach((key) => {
+        const link = document.getElementById("nav-" + key);
+        if (!link) return;
+        if (key === name) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
     }
 
-    function selectTab(name) {
-      tabButtons.forEach((button) => {
-        const on = button.id === name;
-        button.setAttribute("aria-selected", on ? "true" : "false");
-        button.tabIndex = on ? 0 : -1;
-      });
+    function viewFromHash() {
+      const hash = location.hash;
+      if (hash === "#about" || hash === "#overview") return "about";
+      if (hash === "#work" || hash === "#cars") return "work";
+      return "home";
+    }
+
+    function selectView(name) {
       panels.work.hidden = name !== "work";
-      panels.overview.hidden = name !== "overview";
+      panels.about.hidden = name !== "about";
+      document.body.dataset.view = name;
       markNav(name);
+      const panel = panels[name];
+      if (panel) panel.scrollIntoView({ block: "start" });
     }
 
-    function tabFromHash() {
-      return location.hash === "#overview" ? "overview" : "work";
-    }
-
-    tabButtons.forEach((button, index) => {
-      button.addEventListener("click", () => {
-        const hash = "#" + button.id;
-        if (location.hash !== hash) location.hash = hash;
-        else selectTab(button.id);
-      });
-      button.addEventListener("keydown", (event) => {
-        const side = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-        if (!side) return;
-        event.preventDefault();
-        const next = tabButtons[(index + side + tabButtons.length) % tabButtons.length];
-        if (location.hash !== "#" + next.id) location.hash = "#" + next.id;
-        else selectTab(next.id);
-        next.focus();
-      });
-    });
-
-    window.addEventListener("hashchange", () => selectTab(tabFromHash()));
-    selectTab(tabFromHash());
+    window.addEventListener("hashchange", () => selectView(viewFromHash()));
+    selectView(viewFromHash());
   </script>
   <script>
     (function () {
@@ -746,7 +728,7 @@
       const viewport = root.querySelector(".viewport");
       const slides = Array.from(root.querySelectorAll(".slide"));
       const tabs = Array.from(root.querySelectorAll(".project-tabs [role='tab']"));
-      const workPanel = document.getElementById("work-panel");
+      const workPanel = document.getElementById("work");
       const pauseBtn = root.querySelector(".pause");
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
