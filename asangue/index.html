@@ -10,7 +10,8 @@
     body { margin: 0; background: #07080b; color: #f3f5f7; font-family: Bahnschrift, "Segoe UI", sans-serif; }
     .wrap { max-width: 960px; margin: 0 auto; padding: 8px max(22px, env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); }
     h1 { margin: 16px 0 8px; font-size: clamp(30px, 9vw, 40px); }
-    .one { max-width: 40em; margin: 0; color: #8b939c; font-size: 18px; line-height: 1.45; }
+    .one { max-width: 42em; margin: 0; color: #8b939c; font-size: 18px; line-height: 1.5; }
+    .one + .one { margin-top: 14px; }
     .haul { margin-top: 22px; }
     .haul strong { display: block; margin: 8px 0 6px; font-size: 22px; font-weight: 650; }
     .haul p { margin: 0; color: #e7d7b0; font-size: 16px; }
@@ -114,7 +115,8 @@
   </nav>
   <div class="wrap">
     <h1>Asangue</h1>
-    <p class="one">A text-based mafia game, with more than 150 active players.</p>
+    <p class="one">A text-based mafia game, with more than 150 active players. It is an open world. People make an account and log in. They mail each other, and they talk in a live chat. They keep their own cash, and a player can own a car, a casino, or an event.</p>
+    <p class="one">The site sends the mail. I run that sender. Players write to each other, and I can send a mail to one player or to everyone. A socket stays open, so the chat and the game update while people are on the site. The login, the mail, and the chat are built to stay secure.</p>
 
     <div class="haul">
       <div class="k">Misdaad</div>
