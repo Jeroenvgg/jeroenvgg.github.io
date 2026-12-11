@@ -120,6 +120,12 @@
       text-decoration: none;
     }
     .go:hover { border-color: var(--blue); color: var(--blue); }
+    nav a.contact {
+      border: 1px solid var(--blue);
+      color: var(--blue);
+      padding: 8px 12px;
+    }
+    nav a.contact:hover { color: var(--ink); }
     .pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -138,8 +144,131 @@
     }
     footer a { color: var(--muted); text-decoration: none; }
     footer a:hover { color: var(--ink); }
+    .previews {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .preview { padding: 0 0 18px; overflow: hidden; }
+    .mini {
+      height: 196px;
+      overflow: hidden;
+      padding: 12px;
+    }
+    .mini .cap {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+    .preview .copy { padding: 14px 16px 0; }
+    .preview h2 { font-size: 22px; }
+    .week {
+      height: 100%;
+      background: #e7e1d8;
+      color: #1c1916;
+      padding: 10px;
+      font-family: "Segoe UI", sans-serif;
+    }
+    .week .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .week strong { font-family: Palatino, Georgia, serif; font-size: 16px; }
+    .days {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      height: calc(100% - 28px);
+    }
+    .day {
+      background: #fffdfb;
+      border: 1px solid #1c1916;
+      padding: 4px;
+    }
+    .day span {
+      display: block;
+      color: #6f675f;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .block {
+      margin-top: 6px;
+      padding: 4px;
+      background: #e07a5f;
+      color: #fffaf7;
+      font-size: 11px;
+      font-weight: 650;
+      line-height: 1.2;
+    }
+    .block.late { margin-top: 18px; background: #1c1916; }
+    .books {
+      height: 100%;
+      background: #efe8dc;
+      color: #221c16;
+      padding: 10px 12px;
+      font-family: "Segoe UI", sans-serif;
+    }
+    .books .brand {
+      font-family: Palatino, Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .pills { display: flex; gap: 4px; margin: 6px 0 8px; }
+    .pills i {
+      font-style: normal;
+      font-size: 10px;
+      padding: 2px 7px;
+      border: 1px solid #e3d9cc;
+      border-radius: 99px;
+      background: #fbf7f1;
+    }
+    .pills i.on {
+      background: #e5f3eb;
+      border-color: #8fceb0;
+      color: #1d6b45;
+    }
+    .books table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .books td { padding: 4px 0; border-top: 1px solid #e3d9cc; }
+    .books td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    .books .wait { color: #1d6b45; }
+    .shop {
+      height: 100%;
+      background: #0c0c0c;
+      color: #f5f5f5;
+      padding: 12px;
+      font-family: "Segoe UI", sans-serif;
+    }
+    .shop .k {
+      color: #facc15;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .shop h3 { margin: 4px 0 8px; font-size: 16px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .pcard {
+      height: 92px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      background: #171717;
+      padding: 6px;
+    }
+    .pcard b {
+      display: block;
+      height: 48px;
+      border-radius: 4px;
+      background: linear-gradient(160deg, #facc15, #171717 70%);
+    }
+    .pcard span { display: block; margin-top: 6px; font-size: 10px; color: #d4d4d4; }
     @media (max-width: 800px) {
-      .feature, .pair { grid-template-columns: 1fr; }
+      .feature, .pair, .previews { grid-template-columns: 1fr; }
       .shot { min-height: 200px; }
       nav ul { gap: 12px; }
     }
@@ -153,6 +282,7 @@
         <li><a href="#work">Work</a></li>
         <li><a href="/poker/">Poker</a></li>
         <li><a href="https://www.asangue.com">Asangue</a></li>
+        <li><a class="contact" href="mailto:jeroen@asangue.com">Contact</a></li>
       </ul>
     </nav>
 
@@ -186,6 +316,67 @@
           <a class="go" href="https://twitch.tv/Jeroenvgg">Twitch</a>
         </article>
       </div>
+
+      <div class="previews">
+        <article class="preview">
+          <div class="mini" aria-hidden="true">
+            <div class="week">
+              <div class="bar"><strong>Week</strong><span>Ma–vr</span></div>
+              <div class="days">
+                <div class="day"><span>Ma</span><div class="block">Deep work</div></div>
+                <div class="day"><span>Di</span><div class="block late">Sport</div></div>
+                <div class="day"><span>Wo</span><div class="block">Calls</div><div class="block late">Admin</div></div>
+                <div class="day"><span>Do</span><div class="block">Build</div></div>
+                <div class="day"><span>Vr</span><div class="block late">Review</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <div class="label">Planner</div>
+            <h2>Agenda planner</h2>
+            <p>A week on one screen. Each block is a task, and the length of the block is how long it takes.</p>
+          </div>
+        </article>
+
+        <article class="preview">
+          <div class="mini" aria-hidden="true">
+            <div class="books">
+              <div class="brand">Facturen</div>
+              <div class="pills"><i class="on">Statements</i><i>Invoices</i><i>Suppliers</i></div>
+              <table>
+                <tr><td>Hosting</td><td class="wait">To collect</td><td>€48.00</td></tr>
+                <tr><td>Software</td><td class="wait">To collect</td><td>€22.00</td></tr>
+                <tr><td>Office</td><td>Ready</td><td>€15.40</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="copy">
+            <div class="label">Books</div>
+            <h2>Boekhouding</h2>
+            <p>Reads a credit-card statement or a bank export, then keeps track of the purchases that still need an invoice.</p>
+          </div>
+        </article>
+
+        <article class="preview">
+          <div class="mini">
+            <div class="shop">
+              <div class="k">Private sale</div>
+              <h3>Pokémon Europe</h3>
+              <div class="cards">
+                <div class="pcard"><b></b><span>From the collection</span></div>
+                <div class="pcard"><b></b><span>Photographed</span></div>
+                <div class="pcard"><b></b><span>Front and back</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <div class="label">Shop</div>
+            <h2>Pokémon Europe</h2>
+            <p>Cards from a private collection, with photos of the exact card, packs, and delivery across Europe.</p>
+            <a class="go" href="https://pokemoneurope.com">pokemoneurope.com</a>
+          </div>
+        </article>
+      </div>
     </section>
 
     <footer>
@@ -194,6 +385,8 @@
       <a href="https://github.com/Jeroenvgg">GitHub</a>
       <a href="https://www.instagram.com/jeroen_vangelder/">Instagram</a>
       <a href="https://www.asangue.com">Asangue</a>
+      <a href="https://pokemoneurope.com">Pokémon Europe</a>
+      <a href="mailto:jeroen@asangue.com">jeroen@asangue.com</a>
     </footer>
   </div>
 </body>
