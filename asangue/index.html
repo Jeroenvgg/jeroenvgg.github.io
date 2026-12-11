@@ -67,11 +67,11 @@
     figure { margin: 0; }
     img {
       display: block;
-      width: min(100%, 360px);
+      width: min(100%, 400px);
       height: auto;
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
-    figcaption { max-width: 360px; margin-top: 8px; color: #8b939c; font-size: 14px; line-height: 1.4; }
+    figcaption { max-width: 400px; margin-top: 8px; color: #8b939c; font-size: 14px; line-height: 1.4; }
     a.out, a.shot { color: #4a9ccf; text-decoration: none; }
     a.out {
       display: inline-flex;
@@ -95,10 +95,6 @@
     }
     .hard li { padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
     .hard strong { display: block; margin-bottom: 6px; color: #f3f5f7; font-size: 17px; font-weight: 650; }
-    @media (min-width: 801px) {
-      .piece { grid-template-columns: 1fr 360px; align-items: start; }
-      .piece img, .piece figcaption { width: 100%; max-width: none; }
-    }
     @media (max-width: 800px) {
       .viewer { height: 320px; }
     }
@@ -110,6 +106,7 @@
     <ul>
       <li><a class="home" href="/">Home</a></li>
       <li><a href="/#work">Work</a></li>
+      <li><a href="/#overview">Overview</a></li>
       <li><a href="/poker/">Poker</a></li>
       <li><a href="/asangue/" aria-current="page">Asangue</a></li>
       <li><a class="contact" href="mailto:jeroen@asangue.com">Contact</a></li>
@@ -162,7 +159,7 @@
         </li>
         <li>
           <strong>The clock keeps going</strong>
-          <p>Crime, travel, jail, the hospital, and the vault each have a timer. The server remembers the wait and tells that player when it is over, including while the phone was asleep.</p>
+          <p>Crime, travel, jail, the hospital, and the vault each have a timer. The server remembers the wait. When the player comes back, the time left is the time that actually passed.</p>
         </li>
         <li>
           <strong>The object has an owner</strong>

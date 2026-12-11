@@ -182,49 +182,75 @@
     }
     .preview .copy { padding: 14px 16px 0; }
     .preview h2 { font-size: 22px; }
-    .week {
+    .phone {
+      width: 168px;
       height: 100%;
+      margin: 0 auto;
+      padding: 7px 7px 9px;
+      border-radius: 22px;
+      background: #16181d;
+    }
+    .screen {
+      height: 100%;
+      overflow: hidden;
+      border-radius: 16px;
       background: #e7e1d8;
       color: #1c1916;
-      padding: 10px;
       font-family: "Segoe UI", sans-serif;
     }
-    .week .bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 8px;
-      font-size: 12px;
-    }
-    .week strong { font-family: Palatino, Georgia, serif; font-size: 16px; }
-    .days {
+    .phone .top {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-      height: calc(100% - 28px);
+      grid-template-columns: 22px 22px 1fr 22px 22px;
+      align-items: center;
+      padding: 4px 2px 0;
+      font-size: 13px;
+      text-align: center;
     }
-    .day {
-      background: #fffdfb;
-      border: 1px solid #1c1916;
-      padding: 4px;
+    .phone .burger {
+      display: grid;
+      gap: 2px;
+      width: 10px;
+      margin: 0 auto;
     }
-    .day span {
-      display: block;
-      color: #6f675f;
-      font-size: 10px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .block {
-      margin-top: 6px;
-      padding: 4px;
-      background: #e07a5f;
-      color: #fffaf7;
-      font-size: 11px;
+    .phone .burger i { display: block; width: 10px; height: 1.5px; background: #1c1916; }
+    .phone .clock {
+      justify-self: center;
+      font-size: 13px;
       font-weight: 650;
-      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
     }
-    .block.late { margin-top: 18px; background: #1c1916; }
+    .phone .bridge { margin: 0; padding: 1px 4px 4px; text-align: center; font-size: 8px; line-height: 1.2; }
+    .phone .bridge span { display: block; color: #6f675f; }
+    .phone .days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 1px;
+      padding: 0 3px 4px;
+      text-align: center;
+    }
+    .phone .days div {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 9px;
+      line-height: 1.15;
+    }
+    .phone .days b { font-size: 7px; font-weight: 500; letter-spacing: 0.04em; }
+    .phone .days .on { background: #1c1916; color: #fffaf7; }
+    .phone .task {
+      margin: 0 4px;
+      padding: 3px 4px 4px 6px;
+      box-shadow: inset 3px 0 0 rgba(28, 25, 22, 0.28);
+      font-size: 8px;
+      line-height: 1.15;
+    }
+    .phone .task strong {
+      display: block;
+      font-family: Palatino, Georgia, serif;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .phone .task + .task { margin-top: 3px; }
     .books {
       height: 100%;
       background: #efe8dc;
@@ -285,16 +311,48 @@
       background: linear-gradient(160deg, #facc15, #171717 70%);
     }
     .pcard span { display: block; margin-top: 6px; font-size: 10px; color: #d4d4d4; }
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin: 0 0 22px;
+    }
+    .tabs button {
+      appearance: none;
+      margin: 0;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: 0 14px;
+      cursor: pointer;
+    }
+    .tabs button[aria-selected="true"] {
+      color: var(--ink);
+      border-bottom-color: var(--blue);
+    }
+    .tabs button:hover { color: var(--ink); }
+    .tabs button:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
+    }
     .overview {
       max-width: 640px;
-      margin: 4px 0 40px;
+      margin: 0 0 12px;
     }
     .overview p {
-      margin: 12px 0 0;
+      margin: 0 0 16px;
       color: var(--muted);
       font-size: 18px;
       line-height: 1.5;
     }
+    .overview .label { display: block; margin: 12px 0 10px; }
+    .work[hidden],
+    .overview[hidden] { display: none; }
     @media (max-width: 800px) {
       a.feature, article.feature, .previews { grid-template-columns: 1fr; }
       .shot { min-height: 200px; }
@@ -308,7 +366,8 @@
     <a class="mark" href="/">Jeroen Van Gelder</a>
     <ul>
       <li><a class="home" href="/" aria-current="page">Home</a></li>
-      <li><a href="#work">Work</a></li>
+      <li><a href="#work" id="nav-work">Work</a></li>
+      <li><a href="#overview" id="nav-overview">Overview</a></li>
       <li><a href="/poker/">Poker</a></li>
       <li><a href="/asangue/">Asangue</a></li>
       <li><a class="contact" href="mailto:jeroen@asangue.com">Contact</a></li>
@@ -320,13 +379,19 @@
       <p>I build software, 3D models, and the production around a poker stream. Based in Belgium. Sport, poker, and working for myself.</p>
     </header>
 
-    <section class="overview" id="overview">
-      <div class="label">Overview</div>
+    <div class="tabs" role="tablist" aria-label="Home">
+      <button type="button" role="tab" id="work" aria-controls="work-panel" aria-selected="true">Work</button>
+      <button type="button" role="tab" id="overview" aria-controls="overview-panel" aria-selected="false" tabindex="-1">Overview</button>
+    </div>
+
+    <section class="overview" id="overview-panel" role="tabpanel" aria-labelledby="overview" hidden>
       <p>Poker is the game, and the table. In software I like the architectural decisions: how a system is put together.</p>
-      <p>I like learning new things. I don’t like repetition. I like thrills. With AI, everything is possible, and you can learn literally everything. The biggest advantage of AI, for me, is personalization, and that people can go past their own capacity and learn from the most there is.</p>
+      <p>I like learning new things. I don’t like repetition. I like thrills. With AI, everything is possible, and you can learn literally everything. The biggest advantage of AI, for me, is personalization, and that you can learn from a stronger intellectual model than you could produce on your own. You do not have to already think at that level for it to work for you.</p>
+      <div class="label">Education</div>
+      <p>Economic engineer, specialized in digital architecture. Majors in accountancy and digital agility at the University of Antwerp.</p>
     </section>
 
-    <section class="work" id="work">
+    <section class="work" id="work-panel" role="tabpanel" aria-labelledby="work">
       <a class="feature" href="/poker/">
         <div class="shot" role="img" aria-label="A frame from the poker stream"></div>
         <div class="copy">
@@ -440,6 +505,61 @@
       <a href="mailto:jeroen@asangue.com">jeroen@asangue.com</a>
     </footer>
   </div>
+  <script>
+    const tabButtons = Array.from(document.querySelectorAll('.tabs [role="tab"]'));
+    const panels = {
+      work: document.getElementById("work-panel"),
+      overview: document.getElementById("overview-panel"),
+    };
+
+    function markNav(name) {
+      const navWork = document.getElementById("nav-work");
+      const navOverview = document.getElementById("nav-overview");
+      if (navWork) {
+        if (name === "work") navWork.setAttribute("aria-current", "true");
+        else navWork.removeAttribute("aria-current");
+      }
+      if (navOverview) {
+        if (name === "overview") navOverview.setAttribute("aria-current", "true");
+        else navOverview.removeAttribute("aria-current");
+      }
+    }
+
+    function selectTab(name) {
+      tabButtons.forEach((button) => {
+        const on = button.id === name;
+        button.setAttribute("aria-selected", on ? "true" : "false");
+        button.tabIndex = on ? 0 : -1;
+      });
+      panels.work.hidden = name !== "work";
+      panels.overview.hidden = name !== "overview";
+      markNav(name);
+    }
+
+    function tabFromHash() {
+      return location.hash === "#overview" ? "overview" : "work";
+    }
+
+    tabButtons.forEach((button, index) => {
+      button.addEventListener("click", () => {
+        const hash = "#" + button.id;
+        if (location.hash !== hash) location.hash = hash;
+        else selectTab(button.id);
+      });
+      button.addEventListener("keydown", (event) => {
+        const side = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+        if (!side) return;
+        event.preventDefault();
+        const next = tabButtons[(index + side + tabButtons.length) % tabButtons.length];
+        if (location.hash !== "#" + next.id) location.hash = "#" + next.id;
+        else selectTab(next.id);
+        next.focus();
+      });
+    });
+
+    window.addEventListener("hashchange", () => selectTab(tabFromHash()));
+    selectTab(tabFromHash());
+  </script>
   <script type="importmap">
     {
       "imports": {

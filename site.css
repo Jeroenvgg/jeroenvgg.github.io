@@ -62,7 +62,8 @@ html { color-scheme: dark; }
 .site-nav a.home:not([aria-current="page"]) { color: var(--blue); }
 .site-nav a:hover,
 .site-nav a.home:not([aria-current="page"]):hover,
-.site-nav a[aria-current="page"] { color: var(--ink); }
+.site-nav a[aria-current="page"],
+.site-nav a[aria-current="true"] { color: var(--ink); }
 .site-nav a.contact {
   margin-left: 6px;
   border: 1px solid var(--blue);
