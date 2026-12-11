@@ -143,11 +143,6 @@
       text-decoration: none;
     }
     .go:hover { border-color: var(--blue); color: var(--blue); }
-    .pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
     .plain { padding: 22px 22px 24px; }
     .plain h2 { font-size: 22px; }
     footer {
@@ -290,38 +285,18 @@
       background: linear-gradient(160deg, #facc15, #171717 70%);
     }
     .pcard span { display: block; margin-top: 6px; font-size: 10px; color: #d4d4d4; }
-    .passions { margin: 8px 0 8px; }
-    .passions h2 {
-      margin: 10px 0 16px;
-      font-size: clamp(28px, 5vw, 40px);
+    .overview {
+      max-width: 640px;
+      margin: 4px 0 40px;
     }
-    .passions ul {
-      display: grid;
-      gap: 12px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .passions li {
-      background: var(--panel);
-      border-top: 2px solid var(--blue);
-      padding: 16px 16px 18px;
-    }
-    .passions h3 {
-      margin: 0 0 8px;
-      font-size: 20px;
-      letter-spacing: 0.03em;
-    }
-    .passions p {
+    .overview p {
+      margin: 12px 0 0;
       color: var(--muted);
-      font-size: 16px;
+      font-size: 18px;
       line-height: 1.5;
     }
-    @media (min-width: 801px) {
-      .passions ul { grid-template-columns: 0.7fr 0.9fr 1.4fr; }
-    }
     @media (max-width: 800px) {
-      a.feature, article.feature, .pair, .previews { grid-template-columns: 1fr; }
+      a.feature, article.feature, .previews { grid-template-columns: 1fr; }
       .shot { min-height: 200px; }
       .viewer { min-height: 300px; }
       .hero { padding: 28px 0 24px; }
@@ -345,23 +320,10 @@
       <p>I build software, 3D models, and the production around a poker stream. Based in Belgium. Sport, poker, and working for myself.</p>
     </header>
 
-    <section class="passions" id="passions">
-      <div class="label">Passions</div>
-      <h2>What I keep coming back to</h2>
-      <ul>
-        <li>
-          <h3>Poker</h3>
-          <p>The game, and the table.</p>
-        </li>
-        <li>
-          <h3>Architecture</h3>
-          <p>Making the decisions inside software. How a system is put together.</p>
-        </li>
-        <li>
-          <h3>Learning</h3>
-          <p>I like learning new things. I don’t like repetition. I like thrills. With AI, everything is possible, and you can learn literally everything. The biggest advantage of AI, for me, is personalization, and that people can go past their own capacity and learn from the most there is.</p>
-        </li>
-      </ul>
+    <section class="overview" id="overview">
+      <div class="label">Overview</div>
+      <p>Poker is the game, and the table. In software I like the architectural decisions: how a system is put together.</p>
+      <p>I like learning new things. I don’t like repetition. I like thrills. With AI, everything is possible, and you can learn literally everything. The biggest advantage of AI, for me, is personalization, and that people can go past their own capacity and learn from the most there is.</p>
     </section>
 
     <section class="work" id="work">
@@ -370,22 +332,15 @@
         <div class="copy">
           <div class="label">Stream</div>
           <h2>Poker broadcast</h2>
-          <p>One table and one webcam, live on Twitch and Kick from the same start. Chat from both platforms sits in one column. The top bar follows the game that is on screen.</p>
+          <p>One table and one webcam. Chat from both platforms sits in one column. The top bar follows the game that is on screen.</p>
         </div>
       </a>
 
-      <div class="pair">
-        <a class="plain" href="/asangue/">
-          <div class="label">Game</div>
-          <h2>Asangue</h2>
-          <p>A text-based mafia game with more than 150 active players.</p>
-        </a>
-        <a class="plain" href="https://twitch.tv/Jeroenvgg">
-          <div class="label">On air</div>
-          <h2>Where to watch</h2>
-          <p>The stream runs as Jeroenvg on Twitch and Kick. The preview here is the layout, not a saved broadcast.</p>
-        </a>
-      </div>
+      <a class="plain" href="/asangue/">
+        <div class="label">Game</div>
+        <h2>Asangue</h2>
+        <p>A text-based mafia game with more than 150 active players.</p>
+      </a>
 
       <article class="feature" id="cars">
         <div class="viewer">
@@ -404,22 +359,36 @@
 
       <div class="previews">
         <a class="preview" href="/agenda/">
-          <div class="mini" aria-hidden="true">
-            <div class="week">
-              <div class="bar"><strong>Week</strong><span>Ma–vr</span></div>
-              <div class="days">
-                <div class="day"><span>Ma</span><div class="block">Deep work</div></div>
-                <div class="day"><span>Di</span><div class="block late">Sport</div></div>
-                <div class="day"><span>Wo</span><div class="block">Calls</div><div class="block late">Admin</div></div>
-                <div class="day"><span>Do</span><div class="block">Build</div></div>
-                <div class="day"><span>Vr</span><div class="block late">Review</div></div>
+          <div class="mini">
+            <div class="phone" role="img" aria-label="The planner on a phone, open on Friday, with Sport and Asangue on the day.">
+              <div class="screen">
+                <div class="top">
+                  <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span aria-hidden="true">‹</span>
+                  <time class="clock">09:41</time>
+                  <span aria-hidden="true">›</span>
+                  <span aria-hidden="true">+</span>
+                </div>
+                <p class="bridge"><strong>07/12 – 13/12</strong><span>week 50</span></p>
+                <div class="days" aria-hidden="true">
+                  <div><b>ma</b>7</div>
+                  <div><b>di</b>8</div>
+                  <div><b>wo</b>9</div>
+                  <div><b>do</b>10</div>
+                  <div class="on"><b>vr</b>11</div>
+                  <div><b>za</b>12</div>
+                  <div><b>zo</b>13</div>
+                </div>
+                <div class="task" style="background:#f6d365"><span>08:00</span><strong>Sport</strong></div>
+                <div class="task" style="background:#b7d7a8"><span>09:00</span><strong>Asangue</strong></div>
+                <div class="task" style="background:#a9d4f5"><span>11:00</span><strong>Poker</strong></div>
               </div>
             </div>
           </div>
           <div class="copy">
             <div class="label">Planner</div>
             <h2>Agenda planner</h2>
-            <p>A task goes in the week. The block is as long as the task.</p>
+            <p>A very personalized planner, especially made for me.</p>
           </div>
         </a>
 
@@ -464,8 +433,6 @@
     </section>
 
     <footer>
-      <a href="https://twitch.tv/Jeroenvgg">Twitch</a>
-      <a href="https://kick.com/jeroenvg">Kick</a>
       <a href="https://github.com/Jeroenvgg">GitHub</a>
       <a href="https://www.instagram.com/jeroen_vangelder/">Instagram</a>
       <a href="https://www.asangue.com">Asangue</a>

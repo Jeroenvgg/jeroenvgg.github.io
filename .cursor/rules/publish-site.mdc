@@ -1,0 +1,10 @@
+---
+description: Push this site after edits so jeroenvangelder.com updates
+alwaysApply: true
+---
+
+# Publish the live site
+
+https://jeroenvangelder.com is GitHub Pages from `main` on `origin`.
+
+When a change to this site is finished, commit it and push `main` to `origin` in the same turn. Do not wait to be asked. The push is what updates the live site. Do not commit secrets. Do not push a half-finished edit.

@@ -21,6 +21,8 @@ html { color-scheme: dark; }
 }
 .site-nav .mark {
   flex: 0 0 auto;
+  align-self: flex-start;
+  width: max-content;
   display: inline-flex;
   align-items: center;
   min-height: 44px;

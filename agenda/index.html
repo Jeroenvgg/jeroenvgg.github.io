@@ -2,35 +2,211 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080b" />
+  <link rel="stylesheet" href="/site.css" />
   <title>Agenda planner — Jeroen Van Gelder</title>
   <style>
     body { margin: 0; background: #07080b; color: #f3f5f7; font-family: Bahnschrift, "Segoe UI", sans-serif; }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 28px 22px 40px; }
-    a.back { color: #4a9ccf; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; font-size: 12px; }
-    h1 { margin: 22px 0 8px; font-size: 36px; }
-    .one { margin: 0 0 18px; color: #8b939c; font-size: 18px; line-height: 1.4; }
-    .sheet { background: #e7e1d8; color: #1c1916; padding: 14px; }
-    .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
-    .top strong { font-family: Palatino, Georgia, serif; font-size: 22px; }
-    .top span { color: #6f675f; font-size: 13px; }
-    .row { display: grid; grid-template-columns: 72px 1fr; gap: 8px; align-items: stretch; margin-top: 8px; }
-    .row span { color: #6f675f; font-size: 12px; padding-top: 6px; }
-    .task { background: #e07a5f; color: #fffaf7; border: 1px solid #1c1916; padding: 8px 10px; font-size: 15px; font-weight: 650; }
-    .task.long { background: #1c1916; min-height: 64px; }
-    .menu { margin: 12px 0 0; color: #6f675f; font-size: 13px; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 8px max(22px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); }
+    h1 { margin: 16px 0 8px; font-size: clamp(30px, 9vw, 36px); }
+    .one { margin: 0 0 22px; color: #8b939c; font-size: 18px; line-height: 1.4; }
+    .phone {
+      width: min(340px, 100%);
+      margin: 0 auto;
+      padding: 12px 12px 16px;
+      border-radius: 36px;
+      background: #16181d;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+    .screen {
+      overflow: hidden;
+      border-radius: 26px;
+      background: #e7e1d8;
+      color: #1c1916;
+      font-family: "Segoe UI", sans-serif;
+    }
+    .top {
+      display: grid;
+      grid-template-columns: 36px 36px 1fr 36px 36px;
+      align-items: center;
+      padding: 8px 4px 0;
+    }
+    .top span, .burger {
+      display: grid;
+      place-items: center;
+      height: 36px;
+      color: #1c1916;
+      font-size: 22px;
+      line-height: 1;
+    }
+    .burger {
+      width: 16px;
+      margin: 0 auto;
+      gap: 4px;
+    }
+    .burger i {
+      display: block;
+      height: 2px;
+      background: #1c1916;
+    }
+    .clock {
+      justify-self: center;
+      font-size: 22px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+    .bridge { margin: 0; padding: 2px 8px 8px; text-align: center; }
+    .bridge strong { display: block; font-size: 13px; font-weight: 650; }
+    .bridge span { color: #6f675f; font-size: 12px; }
+    .days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      padding: 0 6px 8px;
+    }
+    .days div {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      min-height: 42px;
+      padding: 4px 0 6px;
+      font-size: 15px;
+    }
+    .days b {
+      font-weight: 500;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: lowercase;
+    }
+    .days .on { background: #1c1916; color: #fffaf7; }
+    .sheet {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      margin: 0 8px 10px;
+      background: #fffdfb;
+    }
+    .corner, .head {
+      background: #c45d45;
+      color: #fffaf7;
+    }
+    .corner {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 0 6px 8px 0;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .head { padding: 8px 8px 8px 10px; }
+    .head .dow {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .head .dom {
+      display: block;
+      font-family: Palatino, Georgia, serif;
+      font-size: 22px;
+      line-height: 1;
+    }
+    .head .doy { display: block; font-size: 11px; }
+    .hour {
+      padding: 6px 6px 0 0;
+      background: #f7f3ee;
+      box-shadow: inset -1px -1px 0 #d5cdc3;
+      color: #6f675f;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .task {
+      min-height: 52px;
+      padding: 4px 8px 6px 10px;
+      box-shadow: inset 4px 0 0 rgba(28, 25, 22, 0.28), inset 0 -1px 0 #d5cdc3;
+    }
+    .task.tall { min-height: 78px; }
+    .task span {
+      display: block;
+      color: #5e564e;
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+    }
+    .task strong {
+      display: block;
+      margin-top: 1px;
+      font-family: Palatino, Georgia, serif;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .task.open { min-height: 44px; background: #fffdfb; box-shadow: inset 0 -1px 0 #d5cdc3; }
   </style>
 </head>
 <body>
+  <nav class="site-nav" aria-label="Site">
+    <a class="mark" href="/">Jeroen Van Gelder</a>
+    <ul>
+      <li><a class="home" href="/">Home</a></li>
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/poker/">Poker</a></li>
+      <li><a href="/asangue/">Asangue</a></li>
+      <li><a class="contact" href="mailto:jeroen@asangue.com">Contact</a></li>
+    </ul>
+  </nav>
   <div class="wrap">
-    <a class="back" href="/">Jeroen Van Gelder</a>
     <h1>Agenda planner</h1>
-    <p class="one">Type a task into the week. Under 60 minutes the hour splits. From 60 minutes it is one block. An alarm fires when the block ends.</p>
-    <div class="sheet">
-      <div class="top"><strong>Week</strong><span>Duur in minuten</span></div>
-      <div class="row"><span>Ma 10:00</span><div class="task">Sport · 30 min</div></div>
-      <div class="row"><span>Di 09:00</span><div class="task long">Werk · 90 min<br>Alarm aan het einde · 10:30</div></div>
-      <p class="menu">Right-click a block to set the minutes. The alarm only rings while this page is open.</p>
+    <p class="one">A very personalized planner, especially made for me.</p>
+    <div class="phone">
+      <div class="screen" role="img" aria-label="The planner on a phone, open on Friday 11 December. The day has Sport, Asangue, and Poker.">
+        <div class="top">
+          <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span aria-hidden="true">‹</span>
+          <time class="clock">09:41</time>
+          <span aria-hidden="true">›</span>
+          <span aria-hidden="true">+</span>
+        </div>
+        <p class="bridge"><strong>07/12/2026 – 13/12/2026</strong><span>week 50</span></p>
+        <div class="days" aria-hidden="true">
+          <div><b>ma</b><span>7</span></div>
+          <div><b>di</b><span>8</span></div>
+          <div><b>wo</b><span>9</span></div>
+          <div><b>do</b><span>10</span></div>
+          <div class="on"><b>vr</b><span>11</span></div>
+          <div><b>za</b><span>12</span></div>
+          <div><b>zo</b><span>13</span></div>
+        </div>
+        <div class="sheet">
+          <div class="corner">tijd</div>
+          <div class="head">
+            <span class="dow">vrijdag</span>
+            <span class="dom">11</span>
+            <span class="doy">11/12/2026</span>
+          </div>
+          <div class="hour">08:00</div>
+          <div class="task" style="background:#f6d365">
+            <span>08:00–08:30</span>
+            <strong>Sport</strong>
+          </div>
+          <div class="hour">09:00</div>
+          <div class="task tall" style="background:#b7d7a8">
+            <span>09:00–10:30</span>
+            <strong>Asangue</strong>
+          </div>
+          <div class="hour">11:00</div>
+          <div class="task" style="background:#a9d4f5">
+            <span>11:00–12:00</span>
+            <strong>Poker</strong>
+          </div>
+          <div class="hour">12:00</div>
+          <div class="task open"></div>
+        </div>
+      </div>
     </div>
   </div>
 </body>

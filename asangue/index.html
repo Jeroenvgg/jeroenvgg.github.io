@@ -2,35 +2,184 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080b" />
+  <link rel="stylesheet" href="/site.css" />
   <title>Asangue — Jeroen Van Gelder</title>
   <style>
     body { margin: 0; background: #07080b; color: #f3f5f7; font-family: Bahnschrift, "Segoe UI", sans-serif; }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 28px 22px 40px; }
-    a.back, a.out { color: #4a9ccf; text-decoration: none; }
-    a.back { letter-spacing: 0.22em; text-transform: uppercase; font-size: 12px; }
-    h1 { margin: 22px 0 8px; font-size: 36px; }
-    .one { margin: 0 0 18px; color: #8b939c; font-size: 18px; line-height: 1.4; }
-    .jobs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-    .job { background: #141014; border: 1px solid rgba(212, 175, 55, 0.45); padding: 14px; }
-    .k { color: #d4af37; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; }
-    .job strong { display: block; margin: 8px 0 6px; font-size: 18px; }
-    .job p { margin: 0; color: #e7d7b0; font-size: 14px; }
-    a.out { display: inline-block; margin-top: 16px; letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px; }
-    @media (max-width: 640px) { .jobs { grid-template-columns: 1fr; } }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 8px max(22px, env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); }
+    h1 { margin: 16px 0 8px; font-size: clamp(30px, 9vw, 40px); }
+    .one { max-width: 40em; margin: 0; color: #8b939c; font-size: 18px; line-height: 1.45; }
+    .haul { margin-top: 22px; }
+    .haul strong { display: block; margin: 8px 0 6px; font-size: 22px; font-weight: 650; }
+    .haul p { margin: 0; color: #e7d7b0; font-size: 16px; }
+    .k {
+      color: #d4af37;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .piece, .stage {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .piece { display: grid; gap: 16px; }
+    .piece h2, .stage h2, .build h2 { margin: 8px 0 10px; font-size: 26px; letter-spacing: 0.02em; }
+    .piece p, .stage p, .build p { margin: 0; color: #8b939c; font-size: 16px; line-height: 1.5; }
+    .viewer {
+      position: relative;
+      height: 460px;
+      margin-top: 18px;
+      background: radial-gradient(ellipse at 50% 62%, #1a1d24 0%, #07080b 68%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .viewer canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .viewer canvas:active { cursor: grabbing; }
+    .viewer-name, .viewer-hint, .viewer-status {
+      position: absolute;
+      margin: 0;
+      pointer-events: none;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .viewer-name, .viewer-hint { color: rgba(243, 245, 247, 0.62); font-size: 12px; }
+    .viewer-name { left: 16px; top: 14px; }
+    .viewer-hint { left: 16px; bottom: 14px; }
+    .viewer-status {
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8b939c;
+      font-size: 13px;
+    }
+    .viewer-status[hidden] { display: none; }
+    figure { margin: 0; }
+    img {
+      display: block;
+      width: min(100%, 360px);
+      height: auto;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    figcaption { max-width: 360px; margin-top: 8px; color: #8b939c; font-size: 14px; line-height: 1.4; }
+    a.out, a.shot { color: #4a9ccf; text-decoration: none; }
+    a.out {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+    a.shot { display: inline-block; }
+    a.shot:focus-visible, a.out:focus-visible { outline: 2px solid #4a9ccf; outline-offset: 3px; }
+    .build { margin-top: 28px; padding: 18px 18px 20px; background: #101114; border-top: 2px solid #4a9ccf; }
+    .build .k { color: #4a9ccf; }
+    .hard {
+      display: grid;
+      gap: 16px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .hard li { padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .hard strong { display: block; margin-bottom: 6px; color: #f3f5f7; font-size: 17px; font-weight: 650; }
+    @media (min-width: 801px) {
+      .piece { grid-template-columns: 1fr 360px; align-items: start; }
+      .piece img, .piece figcaption { width: 100%; max-width: none; }
+    }
+    @media (max-width: 800px) {
+      .viewer { height: 320px; }
+    }
   </style>
 </head>
 <body>
+  <nav class="site-nav" aria-label="Site">
+    <a class="mark" href="/">Jeroen Van Gelder</a>
+    <ul>
+      <li><a class="home" href="/">Home</a></li>
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/poker/">Poker</a></li>
+      <li><a href="/asangue/" aria-current="page">Asangue</a></li>
+      <li><a class="contact" href="mailto:jeroen@asangue.com">Contact</a></li>
+    </ul>
+  </nav>
   <div class="wrap">
-    <a class="back" href="/">Jeroen Van Gelder</a>
     <h1>Asangue</h1>
-    <p class="one">Pick a job. The haul is cash, bullets, and rank.</p>
-    <div class="jobs">
-      <div class="job"><div class="k">Misdaad</div><strong>Kraak de bankkluis</strong><p>Cash, kogels, ervaring.</p></div>
-      <div class="job"><div class="k">Auto</div><strong>Steel een auto</strong><p>The car goes to the garage.</p></div>
-      <div class="job"><div class="k">Casino</div><strong>Blackjack, roulette</strong><p>Play at the table.</p></div>
+    <p class="one">A text-based mafia game, with more than 150 active players.</p>
+
+    <div class="haul">
+      <div class="k">Misdaad</div>
+      <strong>Kraak de bankkluis</strong>
+      <p>Cash, kogels, ervaring</p>
     </div>
-    <a class="out" href="https://www.asangue.com">asangue.com</a>
+
+    <article class="stage">
+      <div class="k">Auto</div>
+      <h2>Steal a car</h2>
+      <p>You steal a car, and that car is yours. The cars in the game are models. This is a Porsche 911 GT3 RS, with a plate on the back. Drag it to turn it.</p>
+      <div class="viewer">
+        <canvas id="car-view" aria-label="A Porsche 911 GT3 RS model turning on a dark stage, with a number plate that reads Jeroen"></canvas>
+        <p class="viewer-name">Porsche 911 GT3 RS</p>
+        <p class="viewer-hint">Drag to turn</p>
+        <p class="viewer-status" id="car-status">Loading the car</p>
+      </div>
+    </article>
+
+    <article class="piece">
+      <div>
+        <div class="k">Casino</div>
+        <h2>Blackjack</h2>
+        <p>A blackjack casino is an object a player owns. The top line names that player, the minimum, and the maximum. This table belongs to Aj. If your name is on that line, the casino is yours.</p>
+      </div>
+      <figure>
+        <a class="shot" href="blackjack.png">
+          <img src="blackjack.png" alt="Asangue blackjack. The dealer shows a nine of hearts, the player holds an ace and an eight, and the top line says the casino belongs to Aj." />
+        </a>
+        <figcaption>Top line: “Dit casino is van Aj.” That player owns this casino.</figcaption>
+      </figure>
+    </article>
+
+    <article class="build">
+      <div class="k">Build</div>
+      <h2>How the game is put together</h2>
+      <p>React and TypeScript in the browser, with Vite. Node.js, TypeScript, and Express on the server. PostgreSQL stores the world, through Prisma. Socket.IO carries a live poker table and a player’s timers. Three.js draws the cars. The same client runs on a phone through Capacitor.</p>
+      <ol class="hard">
+        <li>
+          <strong>One click pays once</strong>
+          <p>Cracking the vault, selling a car, and buying bullets all change the same account. Five bullet purchases at the same moment, or ten sales of the same car, still pay once. The reward, the timer, jail, and the experience commit together.</p>
+        </li>
+        <li>
+          <strong>The clock keeps going</strong>
+          <p>Crime, travel, jail, the hospital, and the vault each have a timer. The server remembers the wait and tells that player when it is over, including while the phone was asleep.</p>
+        </li>
+        <li>
+          <strong>The object has an owner</strong>
+          <p>A car sits in one city, and only its owner can sell it. A casino names its owner and its limits. A poker table is one shared hand, and every seat sees that hand.</p>
+        </li>
+      </ol>
+      <a class="out" href="https://www.asangue.com">asangue.com</a>
+    </article>
   </div>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="/car.js"></script>
 </body>
 </html>

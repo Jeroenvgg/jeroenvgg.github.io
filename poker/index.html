@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080b" />
+  <link rel="stylesheet" href="/site.css" />
   <title>Jeroenvg — poker stream preview</title>
   <style>
     :root {
@@ -22,11 +25,12 @@
     }
     body {
       min-height: 100vh;
-      padding: 28px 28px 48px;
+      padding: 0;
     }
     .page {
       max-width: 1280px;
       margin: 0 auto;
+      padding: 18px max(22px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
     }
     header.top {
       display: flex;
@@ -35,16 +39,9 @@
       gap: 24px;
       margin-bottom: 18px;
     }
-    a.kicker {
-      font-size: 12px;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      color: var(--blue);
-      text-decoration: none;
-    }
     h1 {
-      margin: 6px 0 0;
-      font-size: 34px;
+      margin: 0;
+      font-size: clamp(28px, 7vw, 34px);
       font-weight: 700;
       letter-spacing: 0.04em;
     }
@@ -439,15 +436,25 @@
     }
     button {
       appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
       border: 1px solid var(--line);
       background: #121418;
       color: var(--ink);
       font: inherit;
       font-size: 14px;
       letter-spacing: 0.06em;
+      line-height: 1.2;
+      text-align: center;
       text-transform: uppercase;
       padding: 10px 14px;
       cursor: pointer;
+    }
+    button:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
     }
     button.on {
       border-color: var(--blue);
@@ -478,24 +485,39 @@
     }
     .note {
       margin-top: 16px;
-      color: #5c656e;
-      font-size: 12px;
-      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
     }
     @media (max-width: 900px) {
-      header.top { flex-direction: column; align-items: flex-start; }
-      .lede { text-align: left; }
+      header.top { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .lede { max-width: none; text-align: left; }
       .grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page { padding-top: 14px; }
+      .grid { grid-template-columns: 1fr; }
+      .controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+      }
     }
   </style>
 </head>
 <body>
+  <nav class="site-nav" aria-label="Site">
+    <a class="mark" href="/">Jeroen Van Gelder</a>
+    <ul>
+      <li><a class="home" href="/">Home</a></li>
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/poker/" aria-current="page">Poker</a></li>
+      <li><a href="/asangue/">Asangue</a></li>
+      <li><a class="contact" href="mailto:jeroen@asangue.com">Contact</a></li>
+    </ul>
+  </nav>
   <div class="page">
     <header class="top">
-      <div>
-        <a class="kicker" href="/">Jeroen Van Gelder</a>
-        <h1>Poker stream preview</h1>
-      </div>
+      <h1>Poker stream preview</h1>
       <p class="lede">One start. The same picture goes to Twitch and Kick. Chat from both sits in this column, and the bar follows the table on screen.</p>
     </header>
 
@@ -591,6 +613,8 @@
     }
     fit();
     window.addEventListener("resize", fit);
+    window.addEventListener("load", fit);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", fit);
 
     const chat = document.getElementById("chat");
     const alertEl = document.getElementById("alert");

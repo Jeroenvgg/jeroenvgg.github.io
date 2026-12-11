@@ -2,26 +2,36 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080b" />
+  <link rel="stylesheet" href="/site.css" />
   <title>Pokémon Europe — Jeroen Van Gelder</title>
   <style>
     body { margin: 0; background: #07080b; color: #f3f5f7; font-family: Bahnschrift, "Segoe UI", sans-serif; }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 28px 22px 40px; }
-    a.back, a.out { color: #facc15; text-decoration: none; }
-    a.back { letter-spacing: 0.22em; text-transform: uppercase; font-size: 12px; }
-    h1 { margin: 22px 0 8px; font-size: 36px; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 8px max(22px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); }
+    a.out { color: #facc15; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    h1 { margin: 16px 0 8px; font-size: clamp(30px, 9vw, 36px); }
     .one { margin: 0 0 18px; color: #8b939c; font-size: 18px; line-height: 1.4; }
     ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     li { background: #141414; border: 1px solid rgba(255, 255, 255, 0.1); padding: 14px; }
     li span { display: block; color: #facc15; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
     li strong { display: block; margin-top: 6px; font-size: 18px; }
-    a.out { display: inline-block; margin-top: 16px; letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px; }
+    a.out { margin-top: 16px; letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px; }
     @media (max-width: 640px) { ol { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
+  <nav class="site-nav" aria-label="Site">
+    <a class="mark" href="/">Jeroen Van Gelder</a>
+    <ul>
+      <li><a class="home" href="/">Home</a></li>
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/poker/">Poker</a></li>
+      <li><a href="/asangue/">Asangue</a></li>
+      <li><a class="contact" href="mailto:jeroen@asangue.com">Contact</a></li>
+    </ul>
+  </nav>
   <div class="wrap">
-    <a class="back" href="/">Jeroen Van Gelder</a>
     <h1>Pokémon Europe</h1>
     <p class="one">A private sale of one collection. You pay from a balance, and you see the exact card.</p>
     <ol>
