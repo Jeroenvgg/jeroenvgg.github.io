@@ -76,14 +76,18 @@
       display: grid;
       gap: 16px;
     }
-    article {
+    a.feature, a.plain, a.preview {
+      color: inherit;
+      text-decoration: none;
       background: var(--panel);
       border-top: 2px solid var(--blue);
     }
-    .feature {
+    a.plain, a.preview { display: block; }
+    a.feature {
       display: grid;
       grid-template-columns: 1.3fr 1fr;
     }
+    a.feature:hover, a.plain:hover, a.preview:hover { border-top-color: #8ec6e6; }
     .shot {
       min-height: 280px;
       background: #050506 url("poker/scene.png") center 42% / cover no-repeat;
@@ -119,11 +123,14 @@
       text-transform: uppercase;
       text-decoration: none;
     }
+    .go {
+      min-height: 44px;
+    }
     .go:hover { border-color: var(--blue); color: var(--blue); }
     nav a.contact {
       border: 1px solid var(--blue);
       color: var(--blue);
-      padding: 8px 12px;
+      padding: 0 12px;
     }
     nav a.contact:hover { color: var(--ink); }
     .pair {
@@ -142,7 +149,13 @@
       font-size: 14px;
       letter-spacing: 0.06em;
     }
-    footer a { color: var(--muted); text-decoration: none; }
+    footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--muted);
+      text-decoration: none;
+    }
     footer a:hover { color: var(--ink); }
     .previews {
       display: grid;
@@ -268,9 +281,16 @@
     }
     .pcard span { display: block; margin-top: 6px; font-size: 10px; color: #d4d4d4; }
     @media (max-width: 800px) {
-      .feature, .pair, .previews { grid-template-columns: 1fr; }
+      a.feature, .pair, .previews { grid-template-columns: 1fr; }
       .shot { min-height: 200px; }
-      nav ul { gap: 12px; }
+      .hero { padding: 28px 0 24px; }
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+      }
+      nav ul { gap: 2px 4px; width: 100%; }
+      nav ul a { padding: 0 12px; }
     }
   </style>
 </head>
@@ -279,6 +299,7 @@
     <nav>
       <a class="mark" href="/">Jeroen Van Gelder</a>
       <ul>
+        <li><a href="/" aria-current="page">Home</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="/poker/">Poker</a></li>
         <li><a href="https://www.asangue.com">Asangue</a></li>
@@ -292,33 +313,30 @@
     </header>
 
     <section class="work" id="work">
-      <article class="feature">
+      <a class="feature" href="/poker/">
         <div class="shot" role="img" aria-label="A frame from the poker stream"></div>
         <div class="copy">
           <div class="label">Stream</div>
           <h2>Poker broadcast</h2>
           <p>One table and one webcam, live on Twitch and Kick from the same start. Chat from both platforms sits in one column. The top bar follows the game that is on screen.</p>
-          <a class="go" href="/poker/">Open the preview</a>
         </div>
-      </article>
+      </a>
 
       <div class="pair">
-        <article class="plain">
+        <a class="plain" href="/asangue/">
           <div class="label">Game</div>
           <h2>Asangue</h2>
-          <p>A text-based mafia game. Steal, scheme, and climb. The site is live at asangue.com.</p>
-          <a class="go" href="https://www.asangue.com">asangue.com</a>
-        </article>
-        <article class="plain">
+          <p>Pick a job. Cash, bullets, and rank land on your account.</p>
+        </a>
+        <a class="plain" href="https://twitch.tv/Jeroenvgg">
           <div class="label">On air</div>
           <h2>Where to watch</h2>
-          <p>The stream runs as Jeroenvg. Twitch is Jeroenvgg. Kick is jeroenvg. The preview on this site is the layout, not a saved broadcast.</p>
-          <a class="go" href="https://twitch.tv/Jeroenvgg">Twitch</a>
-        </article>
+          <p>The stream runs as Jeroenvg on Twitch and Kick. The preview here is the layout, not a saved broadcast.</p>
+        </a>
       </div>
 
       <div class="previews">
-        <article class="preview">
+        <a class="preview" href="/agenda/">
           <div class="mini" aria-hidden="true">
             <div class="week">
               <div class="bar"><strong>Week</strong><span>Ma–vr</span></div>
@@ -334,11 +352,11 @@
           <div class="copy">
             <div class="label">Planner</div>
             <h2>Agenda planner</h2>
-            <p>A week on one screen. Each block is a task, and the length of the block is how long it takes.</p>
+            <p>A task goes in the week. The block is as long as the task.</p>
           </div>
-        </article>
+        </a>
 
-        <article class="preview">
+        <a class="preview" href="/facturen/">
           <div class="mini" aria-hidden="true">
             <div class="books">
               <div class="brand">Facturen</div>
@@ -353,11 +371,11 @@
           <div class="copy">
             <div class="label">Books</div>
             <h2>Boekhouding</h2>
-            <p>Reads a credit-card statement or a bank export, then keeps track of the purchases that still need an invoice.</p>
+            <p>A statement comes in. Lines that still need an invoice stay marked.</p>
           </div>
-        </article>
+        </a>
 
-        <article class="preview">
+        <a class="preview" href="/pokemon/">
           <div class="mini">
             <div class="shop">
               <div class="k">Private sale</div>
@@ -372,10 +390,9 @@
           <div class="copy">
             <div class="label">Shop</div>
             <h2>Pokémon Europe</h2>
-            <p>Cards from a private collection, with photos of the exact card, packs, and delivery across Europe.</p>
-            <a class="go" href="https://pokemoneurope.com">pokemoneurope.com</a>
+            <p>Add money, pick a photographed card, and ask for one delivery.</p>
           </div>
-        </article>
+        </a>
       </div>
     </section>
 

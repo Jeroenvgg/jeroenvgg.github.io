@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agenda planner — Jeroen Van Gelder</title>
+  <style>
+    body { margin: 0; background: #07080b; color: #f3f5f7; font-family: Bahnschrift, "Segoe UI", sans-serif; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 28px 22px 40px; }
+    a.back { color: #4a9ccf; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; font-size: 12px; }
+    h1 { margin: 22px 0 8px; font-size: 36px; }
+    .one { margin: 0 0 18px; color: #8b939c; font-size: 18px; line-height: 1.4; }
+    .sheet { background: #e7e1d8; color: #1c1916; padding: 14px; }
+    .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .top strong { font-family: Palatino, Georgia, serif; font-size: 22px; }
+    .top span { color: #6f675f; font-size: 13px; }
+    .row { display: grid; grid-template-columns: 72px 1fr; gap: 8px; align-items: stretch; margin-top: 8px; }
+    .row span { color: #6f675f; font-size: 12px; padding-top: 6px; }
+    .task { background: #e07a5f; color: #fffaf7; border: 1px solid #1c1916; padding: 8px 10px; font-size: 15px; font-weight: 650; }
+    .task.long { background: #1c1916; min-height: 64px; }
+    .menu { margin: 12px 0 0; color: #6f675f; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="/">Jeroen Van Gelder</a>
+    <h1>Agenda planner</h1>
+    <p class="one">Type a task into the week. Under 60 minutes the hour splits. From 60 minutes it is one block. An alarm fires when the block ends.</p>
+    <div class="sheet">
+      <div class="top"><strong>Week</strong><span>Duur in minuten</span></div>
+      <div class="row"><span>Ma 10:00</span><div class="task">Sport · 30 min</div></div>
+      <div class="row"><span>Di 09:00</span><div class="task long">Werk · 90 min<br>Alarm aan het einde · 10:30</div></div>
+      <p class="menu">Right-click a block to set the minutes. The alarm only rings while this page is open.</p>
+    </div>
+  </div>
+</body>
+</html>

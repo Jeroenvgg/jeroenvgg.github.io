@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Boekhouding — Jeroen Van Gelder</title>
+  <style>
+    body { margin: 0; background: #07080b; color: #f3f5f7; font-family: Bahnschrift, "Segoe UI", sans-serif; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 28px 22px 40px; }
+    a.back { color: #4a9ccf; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; font-size: 12px; }
+    h1 { margin: 22px 0 8px; font-size: 36px; }
+    .one { margin: 0 0 18px; color: #8b939c; font-size: 18px; line-height: 1.4; }
+    .sheet { background: #efe8dc; color: #221c16; padding: 16px; font-family: "Segoe UI", sans-serif; }
+    .brand { font-family: Palatino, Georgia, serif; font-size: 26px; font-weight: 700; }
+    .sub { margin: 2px 0 12px; color: #6f675d; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; font-weight: 600; color: #6f675d; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+    td { padding: 8px 8px 8px 0; border-top: 1px solid #e3d9cc; }
+    td:last-child, th:last-child { text-align: right; }
+    .wait { color: #1d6b45; font-weight: 650; }
+    .ok { color: #1d6b45; }
+    .priv { color: #6f675d; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="/">Jeroen Van Gelder</a>
+    <h1>Boekhouding</h1>
+    <p class="one">Upload an uitgavenstaat or a bank export. Business lines stay “to collect” until the invoice is linked. Private lines drop off that list.</p>
+    <div class="sheet">
+      <div class="brand">Facturen</div>
+      <p class="sub">Uitgavenstaat · example lines</p>
+      <table>
+        <tr><th>Supplier</th><th>Amount</th><th>Invoice</th></tr>
+        <tr><td>Hosting</td><td>€48.00</td><td class="wait">To collect</td></tr>
+        <tr><td>Software</td><td>€22.00</td><td class="ok">✓ Invoice</td></tr>
+        <tr><td>Lunch</td><td>€14.00</td><td class="priv">Private</td></tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
