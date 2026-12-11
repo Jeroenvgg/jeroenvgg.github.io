@@ -503,10 +503,9 @@
     <a class="mark" href="#home">Jeroen Van Gelder</a>
     <ul>
       <li><a href="#home" id="nav-home" aria-current="page">Home</a></li>
-      <li>
-        <details id="work-menu">
-          <summary>Work</summary>
-          <ul class="work-menu">
+      <li class="work-item">
+        <button type="button" class="work-label">Work</button>
+        <ul class="work-menu" id="work-menu">
             <li><a href="/asangue/">Asangue</a></li>
             <li><a href="#cars">Cars</a></li>
             <li><a href="/poker/">Stream</a></li>
@@ -514,7 +513,6 @@
             <li><a href="/facturen/">Books</a></li>
             <li><a href="/pokemon/">Pokémon</a></li>
           </ul>
-        </details>
       </li>
       <li><a href="#about" id="nav-about">About</a></li>
       <li><a class="contact" href="mailto:jeroen@asangue.com">Contact</a></li>
@@ -698,8 +696,6 @@
       home: document.getElementById("showcase"),
       about: document.getElementById("about"),
     };
-    const workMenu = document.getElementById("work-menu");
-
     function markNav(name) {
       ["home", "about"].forEach((key) => {
         const link = document.getElementById("nav-" + key);
@@ -721,14 +717,12 @@
       document.body.dataset.view = name;
       markNav(name);
       if (name === "about") panels.about.scrollIntoView({ block: "start" });
-      if (workMenu) workMenu.open = location.hash === "#work";
     }
 
-    if (workMenu) {
-      workMenu.addEventListener("toggle", () => {
-        if (!workMenu.open && location.hash === "#work") {
-          history.replaceState(null, "", location.pathname + location.search);
-        }
+    const workItem = document.querySelector(".work-item");
+    if (workItem && panels.home) {
+      panels.home.addEventListener("pointerenter", () => {
+        if (workItem.contains(document.activeElement)) document.activeElement.blur();
       });
     }
 
