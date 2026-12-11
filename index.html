@@ -1,15 +1,200 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jeroen Van Gelder</title>
+  <meta name="description" content="Jeroen Van Gelder builds software and the production for a poker stream. The poker preview and Asangue live here." />
+  <style>
+    :root {
+      --bg: #07080b;
+      --ink: #f3f5f7;
+      --muted: #8b939c;
+      --line: rgba(255, 255, 255, 0.08);
+      --blue: #4a9ccf;
+      --panel: #101114;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Bahnschrift, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 22px 64px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .mark {
+      font-size: 13px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--blue);
+    }
+    nav ul {
+      display: flex;
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    nav a {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    nav a:hover { color: var(--ink); }
+    .hero {
+      padding: 72px 0 36px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 7vw, 76px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 0.95;
+    }
+    .hero p {
+      max-width: 540px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.45;
+    }
+    .work {
+      display: grid;
+      gap: 16px;
+    }
+    article {
+      background: var(--panel);
+      border-top: 2px solid var(--blue);
+    }
+    .feature {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+    }
+    .shot {
+      min-height: 280px;
+      background: #050506 url("poker/scene.png") center 42% / cover no-repeat;
+    }
+    .copy {
+      padding: 22px 22px 24px;
+    }
+    .label {
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    h2 {
+      margin: 8px 0 10px;
+      font-size: 28px;
+      letter-spacing: 0.03em;
+    }
+    p { margin: 0; }
+    .copy p, .plain p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    .go {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .go:hover { border-color: var(--blue); color: var(--blue); }
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .plain { padding: 22px 22px 24px; }
+    .plain h2 { font-size: 22px; }
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 22px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: 0.06em;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+    @media (max-width: 800px) {
+      .feature, .pair { grid-template-columns: 1fr; }
+      .shot { min-height: 200px; }
+      nav ul { gap: 12px; }
+    }
+  </style>
+</head>
 <body>
-  <h1>Jeroen Van Gelder</h1>
-  <p>Welcome to my website!</p>
-  <img src="https://content.codecademy.com/articles/github-pages-via-web-app/happy-ice-cream.gif" />
+  <div class="wrap">
+    <nav>
+      <a class="mark" href="/">Jeroen Van Gelder</a>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="/poker/">Poker</a></li>
+        <li><a href="https://www.asangue.com">Asangue</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero">
+      <h1>Jeroen<br />Van Gelder</h1>
+      <p>I build software, and the production around a poker stream. Based in Belgium. Sport, poker, and working for myself.</p>
+    </header>
+
+    <section class="work" id="work">
+      <article class="feature">
+        <div class="shot" role="img" aria-label="A frame from the poker stream"></div>
+        <div class="copy">
+          <div class="label">Stream</div>
+          <h2>Poker broadcast</h2>
+          <p>One table and one webcam, live on Twitch and Kick from the same start. Chat from both platforms sits in one column. The top bar follows the game that is on screen.</p>
+          <a class="go" href="/poker/">Open the preview</a>
+        </div>
+      </article>
+
+      <div class="pair">
+        <article class="plain">
+          <div class="label">Game</div>
+          <h2>Asangue</h2>
+          <p>A text-based mafia game. Steal, scheme, and climb. The site is live at asangue.com.</p>
+          <a class="go" href="https://www.asangue.com">asangue.com</a>
+        </article>
+        <article class="plain">
+          <div class="label">On air</div>
+          <h2>Where to watch</h2>
+          <p>The stream runs as Jeroenvg. Twitch is Jeroenvgg. Kick is jeroenvg. The preview on this site is the layout, not a saved broadcast.</p>
+          <a class="go" href="https://twitch.tv/Jeroenvgg">Twitch</a>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <a href="https://twitch.tv/Jeroenvgg">Twitch</a>
+      <a href="https://kick.com/jeroenvg">Kick</a>
+      <a href="https://github.com/Jeroenvgg">GitHub</a>
+      <a href="https://www.instagram.com/jeroen_vangelder/">Instagram</a>
+      <a href="https://www.asangue.com">Asangue</a>
+    </footer>
+  </div>
 </body>
-   <h1>Welcome to My Projects</h1>
-    <p>Check out my latest project:</p>
-    <a href="https://jeroenvgg.github.io/tea-cozy/">Tea Cozy Project</a>
-    <br>
-    <a href="https://jeroenvgg.github.io/Asangue-home/">Maffia Game Home Page</a>
-    <br>
-    <a href="https://github.com/Jeroenvgg/fortune_predictor">Fortune Cookie Predictor</a>
 </html>
